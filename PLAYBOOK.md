@@ -71,7 +71,9 @@ meu-kit/
 
 ## 4. Passos
 
-Quem faz: 🧠 você · ⚙️ um script do kit · 🤖 o agente (Claude Code ou Codex). Termos do motor (`data-rc-*`, `--p`, "efeito assinatura", "folha de contato") estão explicados em `skill/rolagem-cinema/cardapio/efeitos.md` e no `SKILL.md`.
+Quem faz: 🧠 você · ⚙️ um script do kit · 🤖 o agente (Claude Code ou Codex).
+
+Termos: **efeito assinatura** = um movimento inventado só para este site (o SKILL.md, passo 2, explica). **Folha de contato** = a imagem `folha.png` que o verificador grava com uma foto da página em cada posição da rolagem. **GOP 6** = um quadro-chave a cada 6, o que deixa o vídeo pular para qualquer ponto sem engasgar. **Range** = pedido de um pedaço do arquivo, que o navegador usa para avançar o vídeo. `data-rc-*` e as variáveis `--p --q --v` estão em `skill/rolagem-cinema/cardapio/efeitos.md`.
 
 ### Passo 1 — Pegar o kit
 **Objetivo:** ter a pasta da skill na máquina. **Quem:** 🧠
@@ -88,7 +90,7 @@ Para o agente usar como skill: Claude Code → `cp -r ~/meu-kit/skill/rolagem-ci
 cd ~/meu-kit/skill/rolagem-cinema && npm install
 ```
 Sem Chromium na máquina: `npx playwright-core install chromium`.
-**Conferência:** `ls node_modules` → `playwright-core  pngjs`
+**Conferência:** `ls node_modules` → `playwright-core  pngjs`; e `ls ~/.cache/ms-playwright` mostra uma pasta `chromium*` (se não, rode o `install chromium` acima; o Chrome da máquina também serve, com `--chrome <caminho>`)
 
 ### Passo 3 — A conversa de começo
 **Objetivo:** decidir o que é, para quem, a ação, o pico, a estrutura, o estilo e o gerador. **Quem:** 🧠 (ou 🤖)
@@ -121,9 +123,9 @@ Prompt:
 Leia sites/padaria-lenta/BRIEF.md. Siga os passos 1 e 2 do SKILL.md da rolagem-cinema:
 escreva a jornada, a curva de sentimento com o pico, invente o efeito assinatura e preencha
 navegacao, abertura, sequencia, fecho, assinatura e estilo.fontes no plano.json
-(os plano.json de exemplos/ mostram como preencher). Depois rode a trava.
+(os plano.json de ~/projetos/rolagem-cinema/exemplos/*/ mostram como preencher). Depois rode a trava.
 ```
-**Conferência:** `grep -c "a decidir" sites/padaria-lenta/BRIEF.md sites/padaria-lenta/plano.json` → `0` nos dois
+**Conferência:** `grep -c "a decidir" sites/padaria-lenta/BRIEF.md sites/padaria-lenta/plano.json` → `0` nos dois (BRIEFs criados antes desta versão: `grep -v "^>" BRIEF.md | grep -c "a decidir"`)
 
 ### Passo 5 — Trava contra repetição
 **Objetivo:** garantir que o site novo não é o anterior com outra cor. **Quem:** ⚙️
@@ -169,6 +171,8 @@ Trecho que importa (o motor lê atributos e escreve variáveis; o movimento é o
 ```css
 /* o vídeo ocupa o palco; o texto precisa de posição própria por cima, senão fica fora da tela */
 [data-rc-filme] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* véu escuro só onde o texto mora: sem tamanho e cor ele não aparece */
+.rc-veu { left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(to top, rgba(0,0,0,.85) 40%, transparent); }
 .fala { position: absolute; left: var(--rc-margem); bottom: 12vh; max-width: 18ch; font-size: var(--rc-t-titulo); }
 .abertura .objeto { transform: translateY(calc(var(--p) * -10vh)) scale(calc(1 + var(--p) * .25)); }
 ```
@@ -178,13 +182,13 @@ Siga os passos 3 e 4 do SKILL.md da rolagem-cinema para sites/padaria-lenta: lei
 antes do CSS, troque a página modelo pela estrutura e pelo roteiro de efeitos do BRIEF, implemente o efeito
 assinatura no código da página (não no motor) e faça a composição própria para celular.
 ```
-A imagem do Codex sai em PNG; converta para a página: `python3 -c "from PIL import Image; Image.open('sites/padaria-lenta/ativos/brutos/forno.png').save('sites/padaria-lenta/ativos/forno.webp', quality=82)"`.
+Sem gerador, faça o poster da sua própria foto com o mesmo comando, trocando o caminho. A imagem do Codex sai em PNG; converta para a página: `python3 -c "from PIL import Image; Image.open('sites/padaria-lenta/ativos/brutos/forno.png').save('sites/padaria-lenta/ativos/forno.webp', quality=82)"`.
 **Conferência:** `grep -c "O título que a pessoa precisa ler primeiro" sites/padaria-lenta/index.html` → `0` (o texto da página modelo saiu) e o efeito assinatura do `plano.json` existe no código da página.
 
 ### Passo 8 — Verificar rolando
 **Objetivo:** pegar o que só aparece entre duas posições da rolagem. **Quem:** ⚙️
 ```bash
-P=4600; while ss -ltn | grep -q ":$P "; do P=$((P+1)); done; echo "usando a porta $P"
+P=4600; while ss -ltn | grep -q ":$P "; do P=$((P+1)); done; echo "usando a porta $P"   # no macOS: troque ss -ltn por lsof -i :$P
 node skill/rolagem-cinema/scripts/servir.mjs --raiz sites/padaria-lenta --porta $P &
 sleep 1
 V=skill/rolagem-cinema/scripts/verificar.mjs
@@ -198,7 +202,7 @@ kill %1   # desliga o servidor
 ### Passo 9 — Olhar e sentir
 **Objetivo:** o que o script não mede. **Quem:** 🧠 / 🤖
 Abra as três `conferencia/*/folha.png`. Procure objeto cortado, camadas desencontradas, texto sobre texto, tela vazia, pico sem destaque. Depois a conferência do sentimento (`regras/sentimento.md` §6).
-**Conferência:** `ls sites/padaria-lenta/conferencia/*/folha.png` → 3 arquivos; e você anota uma palavra por seção sem olhar o BRIEF, que bate com a curva.
+**Conferência:** `ls sites/padaria-lenta/conferencia/*/folha.png` → 3 arquivos; e você anota uma palavra por seção sem olhar o BRIEF, que bate com a curva. Não bateu: volte ao Passo 7 (a página está errada, não o BRIEF).
 
 ### Passo 10 — Publicar e registrar
 **Objetivo:** pôr no ar e travar o próximo site contra este. **Quem:** 🧠
@@ -223,6 +227,7 @@ Nada roda sozinho: o kit não tem timer nem serviço. O servidor local (`servir.
 | `vaza para o lado` só no modo sem movimento | peça deslocada para fora da tela no estado final | `overflow-x: clip` no palco ou posição própria em `[data-rc-sem-movimento]` |
 | o verificador mede o site errado | porta ocupada por outro projeto | confira `ss -ltn` e o título na primeira linha |
 | `faltam dependências` | `npm install` não rodou | Passo 2 |
+| `contraste abaixo` num texto sobre vídeo ou foto clara | o véu (`.rc-veu`) sem tamanho ou sem gradiente | dê tamanho e gradiente ao véu, como no Passo 7 |
 | `FALHA: window.Rolagem não existe` ou `página: ""` | a porta é de outro site, ou o `motor/` não está na pasta servida | use a porta que o `servir.mjs` anunciou; copie `motor/` para a pasta do site |
 | `Executable doesn't exist` / Chromium não encontrado | sem navegador de teste | `npx playwright-core install chromium` ou `--chrome <caminho>` |
 | `codex: command not found` ou `No module named PIL` | faltam Codex CLI ou Pillow | instale o Codex CLI e faça login; `pip install pillow` |

@@ -32,7 +32,7 @@ A rolagem é o único controle que todo visitante já sabe usar. Esta skill trat
 | `modelos/pagina.html` | página de partida |
 | `scripts/` | `escolher.mjs`, `impressao.mjs`, `servir.mjs`, `verificar.mjs`, `codificar.sh`, `codex-imagem.sh`, `foto-em-filme.sh` |
 
-Primeira vez na máquina: `cd <skill> && npm install` (instala o navegador de teste e o leitor de PNG para o verificador). Precisa de Node 18+ e, para vídeo, `ffmpeg`.
+Primeira vez na máquina: `cd <skill> && npm install` (instala o controlador do navegador e o leitor de PNG para o verificador; sem Chromium na máquina, rode também `npx playwright-core install chromium`). Precisa de Node 18+ e, para vídeo, `ffmpeg`.
 
 ---
 

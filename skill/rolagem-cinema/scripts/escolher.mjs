@@ -99,7 +99,7 @@ const hoje = new Date().toISOString().slice(0, 10);
 const brief = `# BRIEF — ${nome}
 
 > Gerado pela conversa de começo em ${hoje}. As respostas estão como a pessoa escreveu.
-> Itens marcados *(a decidir)* a skill completa no passo 2, antes de qualquer imagem.
+> O que ainda falta escolher está marcado como pendente abaixo; a skill completa no passo 2, antes de qualquer imagem.
 
 ## A conversa
 1. **O que é e para quem:** ${oque || "(a decidir)"}
@@ -156,6 +156,6 @@ if (!tem("--so-brief")) {
 console.log(`\npronto: ${pasta}
   BRIEF.md     a conversa + o que falta decidir (jornada, curva, pico)
   plano.json   preencha navegacao/abertura/sequencia/fecho/assinatura e rode:
-               node ${curto(path.join(aqui, "impressao.mjs"))} --plano ${curto(path.join(pasta, "plano.json"))}
+               node ${curto(path.join(aqui, "impressao.mjs"))} --plano ${curto(path.join(pasta, "plano.json"))} --registro impressoes.json
   respostas.json  para refazer sem perguntar: --respostas
 ${tem("--so-brief") ? "" : "  motor/ e index.html (página modelo) já copiados\n"}`);
