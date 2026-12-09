@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Norte · cinco peças de grés</title>
+<meta name="description" content="Catálogo do Ateliê Norte (marca fictícia, exemplo do kit rolagem-cinema): tigela, caneca, prato raso, travessa e vaso de grés torneados à mão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../skill/rolagem-cinema/motor/rolagem.css">
+<style>
+:root {
+  --rc-chao: #ece6dc;           /* osso */
+  --rc-superficie: #e1d8ca;     /* papel mais escuro */
+  --rc-tinta: #24201b;
+  --rc-tinta-suave: #574c40;    /* puxado para a argila */
+  --rc-destaque: #8f3a1c;       /* ferrugem: só a ação */
+  --rc-tinta-destaque: #f7efe5;
+  --rc-fonte-titulo: "Newsreader", Georgia, serif;
+  --rc-fonte-texto: "Source Sans 3", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --argila: #6b5442;
+  --indice: 224px;
+}
+body { background: var(--rc-fundo); }
+main img { height: auto; }
+
+/* ---------- índice das peças (a navegação da galeria) ---------- */
+.indice {
+  position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: var(--indice);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: var(--rc-8) var(--rc-6); background: var(--rc-fundo);
+  border-right: 1px solid color-mix(in srgb, var(--rc-tinta) 14%, transparent);
+}
+.indice .marca { font: 500 1.25rem/1.1 var(--rc-fonte-titulo); letter-spacing: -0.01em; text-decoration: none; }
+.indice ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rc-1); }
+.indice ul a {
+  display: flex; align-items: center; gap: var(--rc-3); min-height: 40px;
+  text-decoration: none; color: var(--rc-tinta-suave); font-size: 1rem;
+}
+.indice ul a::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none;
+  border: 1px solid currentColor; transform: scale(.75); transition: transform .4s cubic-bezier(.2,.7,.2,1), background-color .4s;
+}
+.indice ul a[aria-current="true"] { color: var(--rc-tinta); font-weight: 600; }
+.indice ul a[aria-current="true"]::before { background: var(--argila); border-color: var(--argila); transform: scale(1); }
+.indice .acao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; white-space: nowrap;
+  background: var(--rc-destaque); color: var(--rc-tinta-destaque); text-decoration: none; font-weight: 600; font-size: .9rem; border-radius: 2px;
+}
+main { margin-left: var(--indice); }
+
+/* ---------- etiqueta de museu: o mesmo esquema nas seis ---------- */
+.etiqueta { max-width: 34ch; border-top: 1px solid var(--rc-tinta); padding-top: var(--rc-3); }
+.etiqueta h2 { font: 400 clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem)/1 var(--rc-fonte-titulo); letter-spacing: -0.02em; margin-bottom: var(--rc-2); }
+.etiqueta .mat { font-weight: 600; }
+.etiqueta dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--rc-4); margin: var(--rc-3) 0; font-size: .95rem; }
+.etiqueta dt { color: var(--rc-tinta-suave); }
+.etiqueta dd { margin: 0; font-family: var(--mono); font-size: .9rem; }
+.etiqueta .nota { color: var(--rc-tinta-suave); }
+
+/* ---------- 1. Tigela: abertura em camadas, já etiquetada ---------- */
+.tigela .rc-palco { display: block; }
+.tigela .quadro {
+  position: absolute; top: 6vh; bottom: 6vh; left: 40%; right: var(--rc-margem); overflow: hidden; background: #d9d1c4;
+}
+.tigela .quadro .camada { position: absolute; inset: -4%; }
+.tigela .quadro img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.tigela .objeto {
+  position: absolute; left: calc(40% + (100% - 40% - var(--rc-margem)) / 2); bottom: 13vh;
+  width: min(25vw, 42vh); margin-left: calc(min(25vw, 42vh) / -2);
+}
+.tigela .objeto img { width: 100%; filter: drop-shadow(0 10px 10px rgba(60, 40, 25, .3)); }
+.tigela .texto {
+  position: absolute; left: var(--rc-margem); top: 0; bottom: 0; width: calc(40% - var(--rc-margem) - var(--rc-8));
+  display: flex; flex-direction: column; justify-content: center; gap: var(--rc-8);
+}
+.tigela h1 { font: 400 clamp(2.75rem, 1.5rem + 3.4vw, 5rem)/.95 var(--rc-fonte-titulo); letter-spacing: -0.04em; }
+.tigela .sub { margin-top: var(--rc-3); font-size: var(--rc-t-lead); color: var(--rc-tinta-suave); max-width: 26ch; }
+.aviso { font-size: .875rem; color: var(--rc-tinta-suave); }
+
+/* ---------- 2. Caneca: a peça que se pega na mão ---------- */
+.caneca { padding: var(--rc-respiro) var(--rc-margem); display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: var(--rc-12); min-height: 100vh; }
+.caneca figure { margin: 0; justify-self: center; width: min(100%, 560px); }
+.caneca figure img { width: 100%; filter: drop-shadow(0 22px 24px rgba(60, 40, 25, .26)); }
+.caneca .etiqueta { justify-self: start; }
+
+/* ---------- 3. Prato raso: o pico, no torno ---------- */
+.prato .rc-palco { background: var(--rc-superficie); }
+.prato .torno {
+  position: absolute; top: 50%; left: 62%; width: min(78vh, 48vw); aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.prato .roda {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.035) 0 2px, transparent 2px 9px),
+    radial-gradient(circle, #7a6553 0 58%, #5b4a3c 59% 70%, #4a3c30 71% 100%);
+  box-shadow: 0 30px 50px rgba(40, 28, 18, .35), inset 0 0 0 1px rgba(0,0,0,.2);
+  transform: rotate(var(--ang, 0deg));
+}
+/* três riscos de barbotina na roda: é por eles que o olho vê o giro */
+.prato .roda::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(236,226,210,.85) 0 3deg, transparent 3deg 118deg,
+    rgba(236,226,210,.6) 118deg 120deg, transparent 120deg 236deg, rgba(236,226,210,.75) 236deg 240deg, transparent 240deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 60%, #000 60.5% 99%, transparent 99.5%);
+          mask: radial-gradient(circle, transparent 0 60%, #000 60.5% 99%, transparent 99.5%);
+}
+.prato .peca {
+  position: absolute; inset: 12%;
+  transform: translateY(calc(var(--sai, 0) * -9%)) scale(calc(1 + var(--sai, 0) * .06)) rotate(var(--ang, 0deg));
+}
+.prato .peca img { width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 calc(4px + var(--sai, 0) * 26px) calc(6px + var(--sai, 0) * 22px) rgba(40, 28, 18, .4)); }
+/* borrão do giro: aparece com a velocidade da mão, some quando ela para */
+.prato .borrao {
+  position: absolute; inset: 12%; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(240,232,218,.55) 0 2deg, transparent 2deg 14deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 18%, #000 40%, #000 96%, transparent 100%);
+          mask: radial-gradient(circle, transparent 0 18%, #000 40%, #000 96%, transparent 100%);
+  opacity: calc(var(--vel, 0) * .9); filter: blur(3px);
+  transform: rotate(calc(var(--ang, 0deg) * -0.5));
+}
+.prato .texto { position: absolute; left: var(--rc-margem); bottom: 12vh; width: min(34ch, 30%); }
+.prato .nome { font: 400 clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem)/1 var(--rc-fonte-titulo); letter-spacing: -0.02em; border-top: 1px solid var(--rc-tinta); padding-top: var(--rc-3); margin-bottom: var(--rc-2); }
+.prato .etiqueta { border-top: 0; padding-top: 0; }
+
+/* ---------- 4. Travessa: trilho para o lado ---------- */
+.travessa .rc-palco { display: flex; align-items: center; }
+.travessa .janela-trilho { width: 100%; overflow: hidden; }
+.travessa [data-rc-trilho] { gap: var(--rc-8); padding: 0 var(--rc-margem); align-items: flex-end; }
+.travessa figure { margin: 0; flex: none; }
+.travessa figure img { height: 70vh; width: auto; object-fit: cover; }
+.travessa figure.larga img { aspect-ratio: 16 / 9; }
+.travessa figure.quadrada img { aspect-ratio: 1; }
+.travessa figure.alta img { aspect-ratio: 3 / 4; }
+.travessa figcaption { margin-top: var(--rc-2); font-size: .875rem; color: var(--rc-tinta-suave); }
+.travessa .etiqueta { flex: none; width: 34ch; align-self: center; }
+
+/* ---------- 5. Vaso: o chão escurece para argila ---------- */
+.vaso { padding: var(--rc-respiro) var(--rc-margem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--rc-12); align-items: end; min-height: 100vh; }
+.vaso figure { margin: 0; order: 2; }
+.vaso figure img { width: 100%; max-height: 82vh; object-fit: cover; aspect-ratio: 4 / 5; }
+.vaso .etiqueta { order: 1; justify-self: end; text-align: right; }
+.vaso .etiqueta dl { grid-template-columns: 1fr auto; }
+
+/* ---------- 6. Encomenda: a sexta etiqueta, que fica ---------- */
+.encomenda { min-height: 100vh; display: grid; align-content: center; padding: var(--rc-respiro) var(--rc-margem); }
+.encomenda .etiqueta { max-width: 52ch; margin-left: 18%; border-top-width: 2px; }
+.encomenda .etiqueta h2 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem); }
+.encomenda .botao {
+  display: inline-flex; align-items: center; min-height: 52px; margin-top: var(--rc-6); padding: 14px 24px;
+  background: var(--rc-destaque); color: var(--rc-tinta-destaque); text-decoration: none; font-weight: 600; border-radius: 2px;
+}
+.encomenda .aviso { margin-top: var(--rc-6); }
+
+/* ---------- celular: composição própria ---------- */
+@media (max-width: 700px) {
+  .indice {
+    top: 0; bottom: auto; right: 0; width: auto; height: 52px; padding: 0 var(--rc-2);
+    flex-direction: row; align-items: center; border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--rc-tinta) 18%, transparent);
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .indice .marca { display: none; }
+  .indice ul { display: flex; gap: 0; }
+  .indice ul a { padding: 0 10px; min-height: 44px; font-size: .95rem; gap: 6px; white-space: nowrap; }
+  .indice .acao { display: none; }
+  main { margin-left: 0; }
+
+  .tigela .quadro { top: 52px; left: 0; right: 0; bottom: auto; height: 36svh; }
+  .tigela .objeto { left: 50%; bottom: auto; top: calc(52px + 5svh); width: 46vw; margin-left: -23vw; }
+  .tigela .texto { left: var(--rc-margem); right: var(--rc-margem); width: auto; top: calc(52px + 37svh); bottom: 0; justify-content: flex-start; gap: var(--rc-4); padding-top: var(--rc-3); }
+  .tigela h1 { font-size: 2.6rem; }
+  .tigela .sub { font-size: 1.05rem; margin-top: var(--rc-2); }
+
+  .caneca { grid-template-columns: 1fr; gap: var(--rc-6); min-height: 0; }
+  .caneca figure { width: 82%; }
+
+  .prato .torno { top: calc(52px + 3svh); left: 50%; width: 88vw; translate: -50% 0; }
+  .prato .texto { left: var(--rc-margem); right: var(--rc-margem); width: auto; bottom: 20px; }
+
+  .travessa figure img { height: 42svh; }
+  .travessa .etiqueta { width: 78vw; }
+
+  .vaso { grid-template-columns: 1fr; gap: var(--rc-6); min-height: 0; }
+  .vaso figure { order: 1; }
+  .vaso .etiqueta { order: 2; justify-self: start; text-align: left; }
+  .vaso .etiqueta dl { grid-template-columns: auto 1fr; }
+
+  .encomenda { min-height: 100svh; }
+  .encomenda .etiqueta { margin-left: 0; }
+}
+
+/* ---------- sem movimento: a composição final de cada cena ---------- */
+[data-rc-sem-movimento] .borrao { display: none; }
+[data-rc-sem-movimento] .travessa .rc-palco { min-height: 0; padding: var(--rc-respiro) 0; }
+[data-rc-sem-movimento] .travessa [data-rc-trilho] { row-gap: var(--rc-8); }
+[data-rc-sem-movimento] .travessa figure img { height: 52vh; }
+@media (max-width: 700px) {
+  [data-rc-sem-movimento] .travessa figure img { height: auto; width: 100%; }
+  [data-rc-sem-movimento] .travessa figure { width: 100%; }
+}
+</style>
+</head>
+<body>
+<nav class="indice" aria-label="Peças do catálogo">
+  <a class="marca" href="#tigela">Ateliê Norte</a>
+  <ul>
+    <li><a href="#tigela">Tigela</a></li>
+    <li><a href="#caneca">Caneca</a></li>
+    <li><a href="#prato">Prato raso</a></li>
+    <li><a href="#travessa">Travessa</a></li>
+    <li><a href="#vaso">Vaso</a></li>
+    <li><a href="#encomenda">Encomenda</a></li>
+  </ul>
+  <a class="acao" href="#encomenda">Encomendar uma peça</a>
+</nav>
+
+<main>
+  <section id="tigela" class="tigela" data-rc="cena" data-rc-altura="170" data-rc-fundo="#ece6dc" aria-label="Tigela">
+    <div class="rc-palco">
+      <div class="quadro">
+        <div class="camada" data-rc-prof="0.12"><img src="ativos/fundo-mesa.webp" alt="Mesa de madeira clara com toalha de linho, junto a uma parede de cal, na luz da manhã." width="1664" height="936"></div>
+      </div>
+      <div class="objeto" data-rc-prof="0.5" data-rc-aproxima="0.1">
+        <img src="ativos/tigela.webp" alt="Tigela funda de grés com esmalte cinza-azulado escorrido sobre a argila cor de ferrugem." width="978" height="982">
+      </div>
+      <div class="texto" data-rc-prof="0.05">
+        <div>
+          <h1>Ateliê Norte</h1>
+          <p class="sub">Cinco peças de grés, torneadas uma a uma.</p>
+        </div>
+        <div class="etiqueta">
+          <h2>Tigela</h2>
+          <p class="mat">Grés torneado. Esmalte de cinza vegetal.</p>
+          <dl><dt>Diâmetro</dt><dd>16 cm</dd><dt>Altura</dt><dd>8 cm</dd><dt>Cabe</dt><dd>600 ml</dd></dl>
+          <p class="nota">Para caldo, arroz e fruta de todo dia.</p>
+        </div>
+        <p class="aviso">Marca fictícia. Peças e medidas de exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="caneca" class="caneca" data-rc="bloco" data-rc-fundo="#ece6dc" aria-label="Caneca">
+    <figure data-rc-entra>
+      <img src="ativos/caneca.webp" alt="Caneca de grés branco-osso com pintas de ferro e alça puxada à mão." width="786" height="704" data-rc-inclina="10">
+    </figure>
+    <div class="etiqueta" data-rc-entra style="--atraso:1">
+      <h2>Caneca</h2>
+      <p class="mat">Grés torneado. Alça puxada à mão.</p>
+      <dl><dt>Diâmetro</dt><dd>9 cm</dd><dt>Altura</dt><dd>10 cm</dd><dt>Cabe</dt><dd>350 ml</dd></dl>
+      <p class="nota">A alça é grossa de propósito: cabem três dedos.</p>
+    </div>
+  </section>
+
+  <section id="prato" class="prato" data-rc="cena" data-rc-altura="320" data-rc-fundo="#ece6dc" aria-label="Prato raso">
+    <div class="rc-palco">
+      <div class="torno" aria-hidden="true">
+        <div class="roda"></div>
+        <div class="peca"><img src="ativos/prato.webp" alt="" width="1086" height="1076"></div>
+        <div class="borrao"></div>
+      </div>
+      <div class="texto">
+        <h2 class="nome" data-rc-janela="0 1" data-rc-fica>Prato raso</h2>
+        <div class="etiqueta" data-rc-janela="0.62 1" data-rc-fica>
+          <p class="mat">Grés torneado no pedal. Esmalte creme fosco.</p>
+          <dl><dt>Diâmetro</dt><dd>27 cm</dd><dt>Altura</dt><dd>2,5 cm</dd><dt>Forno</dt><dd>1.260 °C</dd></dl>
+          <p class="nota">As marcas em espiral no centro são do torno. Ficam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="travessa" class="travessa" data-rc="cena" data-rc-altura="260" data-rc-fundo="#ece6dc" aria-label="Travessa">
+    <div class="rc-palco">
+      <div class="janela-trilho">
+        <div data-rc-trilho data-rc-trecho="0.06 0.94">
+          <div class="etiqueta">
+            <h2>Travessa</h2>
+            <p class="mat">Grés torneado e ovalado à mão. Esmalte verde de cinza.</p>
+            <dl><dt>Comprimento</dt><dd>38 cm</dd><dt>Largura</dt><dd>24 cm</dd><dt>Altura</dt><dd>5 cm</dd></dl>
+            <p class="nota">Vai ao forno de casa e à mesa sem trocar de prato.</p>
+          </div>
+          <figure class="larga"><img src="ativos/travessa.webp" alt="Travessa oval rasa de esmalte verde-acinzentado sobre mesa de madeira clara." width="1664" height="936"><figcaption>Vista a 45°, vazia.</figcaption></figure>
+          <figure class="quadrada"><img src="ativos/travessa-borda.webp" alt="Detalhe da borda crua da travessa, onde o esmalte termina." width="900" height="900"><figcaption>A borda fica sem esmalte.</figcaption></figure>
+          <figure class="alta"><img src="ativos/travessa-esmalte.webp" alt="Detalhe do esmalte verde de cinza, com variação de tom." width="750" height="1000"><figcaption>O verde muda de tom onde a camada engrossa.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vaso" class="vaso" data-rc="bloco" data-rc-fundo="#dccdb8" aria-label="Vaso">
+    <figure data-rc-entra>
+      <img src="ativos/vaso.webp" alt="Vaso alto de grés com esmalte marrom-ferrugem escorrido e um galho seco, numa prateleira de madeira." width="1120" height="1400">
+    </figure>
+    <div class="etiqueta" data-rc-entra style="--atraso:1">
+      <h2>Vaso</h2>
+      <p class="mat">Grés torneado em duas partes. Esmalte de ferro.</p>
+      <dl><dt>Altura</dt><dd>31 cm</dd><dt>Boca</dt><dd>4 cm</dd><dt>Base</dt><dd>11 cm</dd></dl>
+      <p class="nota">O esmalte para antes da base: a parte crua é a que encosta na mesa.</p>
+    </div>
+  </section>
+
+  <section id="encomenda" class="encomenda" data-rc="bloco" data-rc-fundo="#dccdb8" aria-label="Encomenda">
+    <div class="etiqueta" data-rc-entra>
+      <h2>Encomenda</h2>
+      <p class="mat">Qualquer uma das cinco peças, no esmalte da foto.</p>
+      <dl><dt>Prazo</dt><dd>6 semanas</dd><dt>Mínimo</dt><dd>1 peça</dd><dt>Queima</dt><dd>uma fornada por mês</dd></dl>
+      <p class="nota">Diga a peça e a quantidade. O ateliê responde com a data da fornada.</p>
+      <a class="botao" href="mailto:encomendas@atelienorte.exemplo?subject=Encomenda" data-rc-ima="80">Encomendar uma peça</a>
+      <p class="aviso">Marca fictícia, feita como exemplo do kit rolagem-cinema. Peças, medidas e prazos são de exemplo.</p>
+    </div>
+  </section>
+</main>
+
+<script src="../../skill/rolagem-cinema/motor/rolagem.js"></script>
+<script>
+(function () {
+  // índice: marca a peça que está no meio da tela
+  var links = [].slice.call(document.querySelectorAll(".indice ul a"));
+  var secoes = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function marca() {
+    var meio = innerHeight / 2, atual = 0;
+    secoes.forEach(function (s, i) { if (s.getBoundingClientRect().top <= meio) atual = i; });
+    links.forEach(function (a, i) { a.setAttribute("aria-current", i === atual ? "true" : "false"); });
+    // no celular o índice é uma faixa que corre para o lado: mantém a peça atual à vista
+    var nav = links[0].closest(".indice");
+    if (nav.scrollWidth > nav.clientWidth) {
+      var a = links[atual], l = a.offsetLeft - 8, r = a.offsetLeft + a.offsetWidth + 8;
+      if (l < nav.scrollLeft) nav.scrollLeft = l;
+      else if (r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = r - nav.clientWidth;
+    }
+  }
+  addEventListener("scroll", marca, { passive: true }); addEventListener("resize", marca); marca();
+
+  // assinatura: a rolagem é o pedal do torno
+  var prato = document.getElementById("prato");
+  var anterior = null;
+  Rolagem.ao(prato, function (p) {
+    var t = Math.min(1, p / 0.7);
+    var ang = 1080 * (1 - Math.pow(1 - t, 1.8));             // gira e desacelera até parar aos 70%
+    var sai = Math.max(0, Math.min(1, (p - 0.72) / 0.2));      // depois o prato sai do torno
+    var vel = Rolagem.semMovimento || anterior === null ? 0 : Math.min(1, Math.abs(p - anterior) * 70) * (1 - sai);
+    anterior = p;
+    prato.style.setProperty("--ang", ang.toFixed(2) + "deg");
+    prato.style.setProperty("--sai", sai.toFixed(3));
+    prato.style.setProperty("--vel", vel.toFixed(3));
+  });
+})();
+</script>
+</body>
+</html>

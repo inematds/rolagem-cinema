@@ -1,0 +1,13 @@
+{
+  "nome": "mata-funda",
+  "estrutura": "filme continuo",
+  "navegacao": "barra minima com marca e uma acao",
+  "abertura": "hero em camadas com fundo, titulo, fruto, folhas e nevoa",
+  "sequencia": "camadas, filme, bloco com palavras, cena pico, cortina circular, trilho, fecho com luz",
+  "fecho": "luz que segue o ponteiro e botao que puxa",
+  "assinatura": "o fruto abre ao meio e o chocolate sobe de dentro dele",
+  "estilo": { "mundo": "documental natural", "estetica": "premium calmo", "fontes": "Fraunces + Hanken Grotesk" },
+  "gerador": "imagens pelo Codex (assinatura), video pela Agnes",
+  "pico": "tem uma hora que o fruto abre e vira chocolate",
+  "frase": "e o site onde o fruto vira chocolate na sua mao"
+}

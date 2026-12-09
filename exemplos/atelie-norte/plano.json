@@ -1,0 +1,13 @@
+{
+  "nome": "atelie-norte",
+  "estrutura": "galeria catalogo",
+  "navegacao": "indice lateral das cinco pecas que salta direto para cada uma e marca a atual",
+  "abertura": "tigela recortada pousada sobre mesa de madeira ja com etiqueta de museu",
+  "sequencia": "tigela em profundidade, caneca que inclina, prato girando no torno, travessa deslizando para o lado, vaso com o chao escurecendo, encomenda",
+  "fecho": "encomenda diagramada como sexta etiqueta de museu, que permanece",
+  "assinatura": "o prato gira no torno conforme a rolagem, borra com a velocidade e sai do torno quando ela termina",
+  "estilo": { "mundo": "documental natural", "estetica": "editorial", "fontes": "Newsreader + Source Sans 3 + IBM Plex Mono (medidas)" },
+  "gerador": "Codex (codex-imagem.sh)",
+  "pico": "tem uma hora que o prato gira no torno com a sua mao e sai pronto quando voce para",
+  "frase": "e o site onde a sua rolagem e o pedal do torno"
+}

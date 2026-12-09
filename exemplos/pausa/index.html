@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUSA — estúdio de produto, uma coisa por vez</title>
+<meta name="description" content="Exemplo do kit rolagem-cinema: estrutura pôster tipográfico, sem nenhuma imagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../skill/rolagem-cinema/motor/rolagem.css">
+<style>
+:root {
+  --rc-chao: #ebe5d9;
+  --rc-superficie: #e1d9ca;
+  --rc-tinta: #16130f;
+  --rc-tinta-suave: #5a5146;
+  --rc-destaque: #e2552d;
+  --rc-tinta-destaque: #fff8f0;
+  --rc-fonte-titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --rc-fonte-texto: "Instrument Sans", system-ui, sans-serif;
+}
+body { overflow-x: hidden; }
+
+/* a marca faz parte da composição, não de uma barra */
+.marca {
+  position: absolute; top: var(--rc-6); left: var(--rc-margem); z-index: 5;
+  font: 600 0.8125rem/1 var(--rc-fonte-texto); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rc-tinta);
+}
+.marca span { color: inherit; opacity: .62; margin-left: .8em; letter-spacing: .06em; text-transform: none; }
+
+/* 1. abertura: uma palavra do tamanho da tela */
+.abertura {
+  min-height: 100svh; display: grid; align-content: end;
+  padding: var(--rc-24) var(--rc-margem) var(--rc-12);
+}
+.abertura h1 {
+  font-size: clamp(5rem, 35vw, 38rem); font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.065em; line-height: 0.78; margin-left: -0.05em;
+}
+.abertura .sob {
+  display: flex; justify-content: space-between; align-items: end; gap: var(--rc-8);
+  margin-top: var(--rc-8); border-top: 1.5px solid var(--rc-tinta); padding-top: var(--rc-4);
+}
+.abertura .sob p { font-size: var(--rc-t-lead); line-height: 1.35; max-width: 28ch; }
+.abertura .sob small { font-size: .875rem; color: var(--rc-tinta-suave); text-align: right; max-width: 22ch; }
+
+/* 2. assinatura: o barulho congela quando a palavra chega */
+.barulho .rc-palco { display: grid; place-items: center; }
+.ruido { position: absolute; inset: 0; }
+.ruido span {
+  position: absolute; white-space: nowrap;
+  font: 500 clamp(.75rem, .6rem + .5vw, 1.0625rem)/1 var(--rc-fonte-texto);
+  color: var(--rc-tinta-suave);
+  padding: .5em .75em; border: 1px solid color-mix(in srgb, var(--rc-tinta) 18%, transparent); border-radius: 99px;
+  background: color-mix(in srgb, var(--rc-chao) 85%, white);
+  /* anda enquanto p < .5, para quando a palavra chega e some */
+  --anda: min(var(--p), .5);
+  transform: translate3d(calc(var(--dx) * var(--anda) * 2), calc(var(--dy) * var(--anda) * 2), 0);
+  opacity: clamp(0, calc((0.78 - var(--p)) * 5), 1);
+}
+.uma {
+  position: relative; z-index: 2; text-align: center;
+}
+.uma h2 {
+  font-size: clamp(6rem, 42vw, 40rem); font-weight: 800; letter-spacing: -0.07em; line-height: .8;
+  font-variation-settings: "opsz" 96;
+  transform: scale(calc(.35 + min(var(--p) * 1.6, 1) * .65));
+  opacity: clamp(0, calc((var(--p) - .12) * 4), 1);
+}
+.uma p {
+  margin: var(--rc-6) auto 0; font-size: var(--rc-t-lead); max-width: 24ch;
+}
+
+/* 3. manifesto em escalas muito diferentes */
+.manifesto { padding: var(--rc-respiro) var(--rc-margem) calc(var(--rc-respiro) * 2); display: grid; gap: var(--rc-16); }
+.manifesto .grande {
+  font: 800 clamp(3rem, 1.5rem + 9vw, 11rem)/.86 var(--rc-fonte-titulo);
+  letter-spacing: -0.055em; font-variation-settings: "opsz" 96;
+}
+.manifesto .grande.direita { text-align: right; }
+.manifesto .pequeno { font-size: var(--rc-t-lead); line-height: 1.45; max-width: 34ch; color: var(--rc-tinta); }
+.manifesto .pequeno strong { font-weight: 600; }
+.manifesto .par { display: grid; grid-template-columns: 1fr 1fr; gap: var(--rc-8); align-items: end; }
+.manifesto .par .pequeno { justify-self: end; }
+
+/* 4. a cortina passa pelas letras e o chão vira vermelho */
+.coisa .rc-palco { display: grid; align-content: center; padding: 0 var(--rc-margem); }
+.coisa h2 {
+  font-size: clamp(5rem, 27vw, 30rem); font-weight: 800; letter-spacing: -0.065em; line-height: .8;
+  font-variation-settings: "opsz" 96; position: relative; margin-left: -.04em;
+}
+.coisa h2 .contorno {
+  color: transparent; -webkit-text-stroke: 2px var(--rc-tinta);
+}
+.coisa h2 .cheio {
+  position: absolute; inset: 0; color: var(--rc-tinta);
+  clip-path: inset(0 calc((1 - var(--q, 0)) * 100%) 0 0);
+}
+.coisa .legenda {
+  display: flex; gap: var(--rc-12); margin-top: var(--rc-8); flex-wrap: wrap;
+}
+.coisa .legenda p { max-width: 30ch; font-size: var(--rc-t-lead); line-height: 1.4; }
+
+/* 5. POR VEZ: o espaço entre as letras fecha até virar uma coisa só */
+.vez .rc-palco { display: grid; place-items: center; }
+.vez h2 {
+  font-size: clamp(3rem, 13vw, 15rem); font-weight: 800; line-height: .9; white-space: nowrap;
+  font-variation-settings: "opsz" 96; text-align: center;
+  letter-spacing: calc(0.32em - min(var(--p) * 1.4, 1) * 0.385em);
+}
+.vez p { text-align: center; margin: var(--rc-8) auto 0; font-size: var(--rc-t-lead); max-width: 30ch; }
+
+/* 6. a semana, dia a dia */
+.semana { padding: var(--rc-respiro) var(--rc-margem); }
+.semana h2 { font-size: var(--rc-t-titulo); max-width: 14ch; margin-bottom: var(--rc-16); }
+.semana ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--rc-tinta); }
+.semana li {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--rc-8);
+  padding: var(--rc-8) 0; border-bottom: 1px solid color-mix(in srgb, var(--rc-tinta) 25%, transparent);
+  align-items: baseline;
+}
+.semana .dia { font: 800 clamp(2.5rem, 1rem + 6vw, 7rem)/.9 var(--rc-fonte-titulo); letter-spacing: -0.05em; }
+.semana li p { font-size: var(--rc-t-lead); line-height: 1.45; }
+
+/* 7. o fecho: a menor letra do site, depois de todo aquele volume */
+.fecho {
+  min-height: 90svh; display: grid; align-content: center; justify-items: start;
+  padding: var(--rc-respiro) var(--rc-margem); color: #efe8dc; background: #16130f;
+}
+.fecho p { font-size: 1rem; max-width: 34ch; line-height: 1.7; color: #d3c9ba; }
+.fecho a {
+  display: inline-block; margin-top: var(--rc-6); font-size: 1rem; color: #fff6ea;
+  text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px;
+}
+.fecho a:hover { text-decoration-thickness: 2px; }
+.fecho .nota { margin-top: var(--rc-24); font-size: .75rem; color: #a89e90; }
+
+@media (max-width: 700px) {
+  .abertura .sob { flex-direction: column; align-items: start; }
+  .abertura .sob small { text-align: left; }
+  .manifesto .par { grid-template-columns: 1fr; }
+  .manifesto .par .pequeno { justify-self: start; }
+  .semana li { grid-template-columns: 1fr; gap: var(--rc-3); }
+  .coisa h2 .contorno { -webkit-text-stroke-width: 1.5px; }
+}
+
+/* sem movimento: tudo no lugar final */
+[data-rc-sem-movimento] .ruido { display: none; }
+[data-rc-sem-movimento] .barulho .rc-palco,
+[data-rc-sem-movimento] .vez .rc-palco,
+[data-rc-sem-movimento] .coisa .rc-palco { min-height: 80vh; }
+</style>
+</head>
+<body>
+
+<div class="marca" aria-hidden="true">Pausa<span>estúdio de produto</span></div>
+
+<main>
+  <header class="abertura" data-rc-fundo="#ebe5d9">
+    <h1>Pausa.</h1>
+    <div class="sob">
+      <p>Um estúdio de produto que faz uma coisa por vez.</p>
+      <small>Para times que têm mais ideias do que semanas.</small>
+    </div>
+  </header>
+
+  <section class="barulho" data-rc="cena" data-rc-altura="280" data-rc-fundo="#ebe5d9" aria-label="Uma">
+    <div class="rc-palco">
+      <div class="ruido" aria-hidden="true">
+        <span style="top:14%;left:8%;--dx:-6vw;--dy:-4vh">14 abas abertas</span>
+        <span style="top:22%;left:62%;--dx:7vw;--dy:-6vh">reunião em 5 min</span>
+        <span style="top:38%;left:4%;--dx:-9vw;--dy:2vh">“dá pra incluir isso também?”</span>
+        <span style="top:70%;left:12%;--dx:-5vw;--dy:7vh">27 mensagens não lidas</span>
+        <span style="top:78%;left:58%;--dx:6vw;--dy:6vh">prioridade máxima (de novo)</span>
+        <span style="top:56%;left:74%;--dx:9vw;--dy:1vh">roadmap v7 final FINAL</span>
+        <span style="top:9%;left:38%;--dx:1vw;--dy:-8vh">sprint 41 de 41</span>
+        <span style="top:86%;left:34%;--dx:-1vw;--dy:9vh">mais um painel</span>
+        <span style="top:30%;left:84%;--dx:8vw;--dy:-3vh">alinhamento sobre o alinhamento</span>
+        <span style="top:63%;left:40%;--dx:2vw;--dy:6vh">tarefa nova: urgente</span>
+      </div>
+      <div class="uma">
+        <h2>Uma.</h2>
+        <p data-rc-janela="0.55 1" data-rc-fica>O resto espera. A gente avisa quando terminar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto" data-rc-fundo="#ebe5d9">
+    <p class="grande" data-rc-entra>Uma semana.</p>
+    <div class="par">
+      <p class="grande direita" data-rc-entra>Um problema.</p>
+      <p class="pequeno" data-rc-entra style="--atraso:2"><strong>Sem fila de pedidos.</strong> Você escolhe o problema que mais pesa hoje. Nós trabalhamos nele, e só nele, até a sexta.</p>
+    </div>
+    <p class="grande" data-rc-entra>Uma pessoa<br>responsável.</p>
+    <p class="pequeno" data-rc-entra><strong>Ninguém repassa nada.</strong> Quem começa termina, e é com essa pessoa que você fala a semana toda.</p>
+  </section>
+
+  <section class="coisa" data-rc="cena" data-rc-altura="240" data-rc-fundo="#e2552d" aria-label="Coisa">
+    <div class="rc-palco">
+      <h2 data-rc-janela="0.05 0.75" data-rc-fica aria-label="Coisa."><span class="contorno" aria-hidden="true">Coisa.</span><span class="cheio" aria-hidden="true">Coisa.</span></h2>
+      <div class="legenda">
+        <p data-rc-janela="0.45 1" data-rc-fica>Uma tela que funciona vale mais do que dez slides que prometem.</p>
+        <p data-rc-janela="0.6 1" data-rc-fica>Toda sexta você recebe algo que dá para clicar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vez" data-rc="cena" data-rc-altura="220" data-rc-fundo="#ebe5d9" aria-label="Por vez">
+    <div class="rc-palco">
+      <div>
+        <h2>Por vez.</h2>
+        <p data-rc-janela="0.6 1" data-rc-fica>As letras se juntam porque o trabalho também se junta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="semana" data-rc-fundo="#ebe5d9">
+    <h2 data-rc-entra>Como uma semana com a gente acontece.</h2>
+    <ol>
+      <li data-rc-entra><span class="dia">Segunda</span><p>Conversa de uma hora. Você traz o problema; nós saímos com uma frase que diz o que vai existir na sexta.</p></li>
+      <li data-rc-entra><span class="dia">Quarta</span><p>Primeira versão no ar, num endereço que você pode abrir no celular. Feia, talvez. Funcionando, sempre.</p></li>
+      <li data-rc-entra><span class="dia">Sexta</span><p>Entrega e decisão juntos: continuar, mudar de rumo ou parar. Parar também é um bom resultado.</p></li>
+    </ol>
+  </section>
+
+  <footer class="fecho">
+    <p>Se uma semana com um problema só parece pouco, é provável que seja exatamente o que está faltando.</p>
+    <a href="mailto:ola@pausa.exemplo">Marcar uma conversa de vinte minutos</a>
+    <p class="nota">Pausa é uma marca fictícia. Exemplo de pôster tipográfico do kit rolagem-cinema.</p>
+  </footer>
+</main>
+
+<script src="../../skill/rolagem-cinema/motor/rolagem.js"></script>
+</body>
+</html>

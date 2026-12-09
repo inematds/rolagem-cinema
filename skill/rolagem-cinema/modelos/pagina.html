@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NOME}}</title>
+<!--
+  PÁGINA MODELO do kit rolagem-cinema. É um ponto de partida, não um esqueleto para repetir:
+  troque a estrutura conforme o BRIEF (cardapio/estruturas.md). Funciona sem nenhuma imagem
+  (as camadas são gradientes). Ao trocar por imagens, mantenha o texto em HTML.
+  Verifique sempre: node <skill>/scripts/verificar.mjs --url http://127.0.0.1:4600/ --saida conferencia/desktop
+-->
+<link rel="stylesheet" href="motor/rolagem.css">
+<style>
+:root {
+  /* seis papéis e um destaque: troque aqui */
+  --rc-chao: #111213;
+  --rc-superficie: #1b1c1e;
+  --rc-tinta: #f1efe9;
+  --rc-tinta-suave: #b9b4aa;
+  --rc-destaque: #ff7a1a;
+  --rc-tinta-destaque: #1a0d02;
+  --rc-fonte-titulo: system-ui, sans-serif;
+  --rc-fonte-texto: system-ui, sans-serif;
+}
+.barra { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--rc-margem); pointer-events: none; }
+.barra a { pointer-events: auto; text-decoration: none; font-weight: 600; }
+.barra .acao { background: var(--rc-destaque); color: var(--rc-tinta-destaque); padding: 11px 16px; border-radius: 99px; }
+/* a marca leva um fundo próprio: passa por cima de imagem clara e escura sem perder contraste */
+.barra a:first-child { background: color-mix(in srgb, var(--rc-chao) 78%, transparent); padding: 11px 15px; border-radius: 99px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* 1. abertura em camadas: fundo, título no meio, objeto, primeiro plano */
+.abertura .rc-palco { background: var(--rc-chao); }
+.camada { position: absolute; inset: 0; }
+.fundo { background: radial-gradient(80% 60% at 60% 70%, #3a2a1a, #121110 70%); transform: scale(calc(1 + var(--p) * .08)); }
+.abertura .titulo { position: absolute; left: var(--rc-margem); right: var(--rc-margem); top: 18vh; opacity: clamp(0, calc(1 - (var(--p) - .5) * 2.4), 1); }
+.abertura h1 { font-size: var(--rc-t-titulo); max-width: 13ch; }
+.abertura .titulo p { margin-top: 20px; font-size: var(--rc-t-lead); color: var(--rc-tinta-suave); max-width: 34ch; }
+.objeto { position: absolute; right: 12vw; bottom: 10vh; width: min(38vw, 420px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb070, #c2551a 55%, #5a2208); box-shadow: 0 40px 60px rgba(0,0,0,.5);
+  transform: translateY(calc(var(--p) * -10vh)) scale(calc(1 + var(--p) * .25)); }
+.frente { background: linear-gradient(to top, rgba(0,0,0,.55), transparent 35%); }
+
+/* 2. uma cena com frases que entram e saem */
+.argumento .rc-palco { display: grid; align-content: center; padding: 0 var(--rc-margem); }
+.argumento .frase { position: absolute; left: var(--rc-margem); right: var(--rc-margem); top: 50%; translate: 0 -50%; font: 600 clamp(2rem, 1rem + 4vw, 5rem)/1.02 var(--rc-fonte-titulo); letter-spacing: -0.03em; max-width: 16ch; }
+
+/* 3. seção comum, bem feita */
+.detalhes { padding: var(--rc-respiro) var(--rc-margem); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--rc-12); }
+.detalhes h2 { grid-column: 1 / -1; font-size: var(--rc-t-titulo); max-width: 14ch; }
+.detalhes p { color: var(--rc-tinta-suave); }
+.detalhes strong { display: block; color: var(--rc-tinta); font-size: var(--rc-t-lead); margin-bottom: 8px; }
+
+/* 4. fecho: resolve e fica */
+.fecho { min-height: 90vh; display: grid; align-content: center; padding: var(--rc-respiro) var(--rc-margem); }
+.fecho h2 { font-size: var(--rc-t-titulo); max-width: 12ch; }
+.fecho a { justify-self: start; margin-top: 32px; background: var(--rc-destaque); color: var(--rc-tinta-destaque); padding: 18px 26px; border-radius: 99px; text-decoration: none; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .objeto { right: 50%; translate: 50% 0; width: 70vw; bottom: 6vh; }
+  .abertura .titulo { top: 14vh; }
+}
+[data-rc-sem-movimento] .argumento .frase { position: static; translate: none; margin: 24px 0; }
+</style>
+</head>
+<body>
+<nav class="barra"><a href="#">{{NOME}}</a><a class="acao" href="#fim">{{ACAO}}</a></nav>
+<main>
+  <section class="abertura" data-rc="cena" data-rc-altura="180" aria-label="Abertura">
+    <div class="rc-palco">
+      <div class="camada" data-rc-prof="0.1"><div class="camada fundo"></div></div>
+      <div class="titulo" data-rc-prof="0.3">
+        <h1>O título que a pessoa precisa ler primeiro.</h1>
+        <p>Uma frase de apoio, curta, que diz para quem é.</p>
+      </div>
+      <div class="camada" data-rc-prof="0.6" aria-hidden="true"><div class="objeto"></div></div>
+      <div class="camada frente" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="argumento" data-rc="cena" data-rc-altura="300" aria-label="O argumento">
+    <div class="rc-palco">
+      <p class="frase" data-rc-janela="0 0.36">Primeiro passo da jornada.</p>
+      <p class="frase" data-rc-janela="0.34 0.7">Segundo passo: o que muda.</p>
+      <p class="frase" data-rc-janela="0.68 1">Terceiro: por que funciona.</p>
+    </div>
+  </section>
+
+  <section class="detalhes" data-rc="bloco">
+    <h2 data-rc-entra>O que sustenta a promessa.</h2>
+    <p data-rc-entra><strong>Um fato real.</strong> Explique em duas frases, sem número inventado.</p>
+    <p data-rc-entra style="--atraso:1"><strong>Outro fato.</strong> O que a pessoa ganha, dito de forma concreta.</p>
+    <p data-rc-entra style="--atraso:2"><strong>Mais um.</strong> Prova, garantia ou como funciona.</p>
+  </section>
+
+  <section class="fecho" id="fim">
+    <h2 data-rc-entra>A frase que a pessoa leva embora.</h2>
+    <a href="#" data-rc-ima="80">{{ACAO}}</a>
+  </section>
+</main>
+<script src="motor/rolagem.js"></script>
+</body>
+</html>

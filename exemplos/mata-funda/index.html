@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mata Funda — chocolate que começa na árvore</title>
+<meta name="description" content="Exemplo do kit rolagem-cinema: estrutura filme contínuo, com hero em camadas, vídeo que anda com a rolagem e o fruto que vira chocolate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="ativos/fundo.webp">
+<link rel="stylesheet" href="../../skill/rolagem-cinema/motor/rolagem.css">
+<style>
+:root {
+  --rc-chao: #0e110c;
+  --rc-superficie: #171b14;
+  --rc-tinta: #f4eee3;
+  --rc-tinta-suave: #c9bfae;
+  --rc-destaque: #f0b43c;          /* fruto maduro */
+  --rc-tinta-destaque: #1b1206;
+  --rc-fonte-titulo: "Fraunces", Georgia, serif;
+  --rc-fonte-texto: "Hanken Grotesk", system-ui, sans-serif;
+  --linho: #eee6d8;
+  --linho-tinta: #221a12;
+  --linho-suave: #5b4d3d;
+}
+h1, h2 { font-weight: 600; font-variation-settings: "opsz" 144; letter-spacing: -0.03em; }
+
+/* barra mínima: marca e uma ação */
+.barra {
+  position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center;
+  padding: 16px var(--rc-margem); pointer-events: none;
+}
+.barra a { pointer-events: auto; }
+.barra .marca {
+  font: 600 1.0625rem/1 var(--rc-fonte-titulo); letter-spacing: -0.01em; text-decoration: none;
+  padding: 11px 15px; border-radius: 99px; background: rgba(14,17,12,.72); color: var(--rc-tinta);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.barra a.acao {
+  font: 600 .9375rem/1 var(--rc-fonte-texto); text-decoration: none; padding: 12px 16px; border-radius: 99px;
+  background: var(--rc-tinta); color: var(--rc-tinta-destaque);
+}
+
+/* ---------- 1. hero em camadas ---------- */
+.hero .rc-palco { background: #2a2a1c; }
+.camada { position: absolute; inset: 0; }
+.camada img { width: 100%; height: 100%; object-fit: cover; }
+.hero .fundo img { transform: scale(calc(1 + var(--p) * .06)); transform-origin: 50% 50%; }
+.nevoa-tras {
+  background: radial-gradient(60% 40% at 50% 70%, rgba(236,226,206,.28), transparent 70%);
+  transform: translateX(calc(var(--p) * -6vw)); opacity: calc(1 - var(--p));
+}
+.hero .titulo {
+  position: absolute; left: 0; right: 0; top: 13vh; text-align: center; padding: 0 var(--rc-margem);
+  transform: translateY(calc(var(--p) * -10vh)) scale(calc(1 - var(--p) * .14));
+  opacity: clamp(0, calc(1 - (var(--p) - .45) * 2.6), 1);
+}
+.hero .titulo::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 45%; width: min(1100px, 120%); height: 170%;
+  transform: translate(-50%, -50%); background: radial-gradient(50% 50% at 50% 50%, rgba(10,9,6,.55), transparent 72%);
+}
+.hero h1 { font-size: clamp(2.8rem, 1.2rem + 6.4vw, 8.2rem); line-height: .94; max-width: 14ch; margin: 0 auto; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hero .titulo p { margin: 22px auto 0; font-size: var(--rc-t-lead); color: #f6efe2; max-width: 36ch; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+.fruto-hero {
+  position: absolute; left: 50%; bottom: -4vh; width: min(62vh, 74vw); aspect-ratio: 1;
+  transform: translateX(-50%) translateY(calc(var(--p) * -14vh + max(0vh, (var(--p) - .55) * 120vh))) scale(calc(1 + var(--p) * .3));
+  opacity: clamp(0, calc((1 - var(--p)) * 3.2), 1);
+  filter: drop-shadow(0 30px 40px rgba(0,0,0,.45));
+}
+.fruto-hero img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nevoa-frente {
+  background: linear-gradient(to top, rgba(222,212,190,.32), transparent 30%);
+  transform: translateY(calc(var(--p) * 8vh)); opacity: calc(1 - var(--p));
+}
+.hero .folhas img { transform: scale(calc(1.02 + var(--p) * .55)); opacity: clamp(0, calc(1 - var(--p) * 1.3), 1); }
+
+/* ---------- 2. o filme: entrar na roça ---------- */
+.filme .rc-palco { background: #1e2016; }
+.filme video { position: absolute; inset: 0; transform: scale(1.06); }
+.filme .veu { left: 0; bottom: 0; width: min(760px, 100%); height: 62%; background: linear-gradient(to top right, rgba(8,10,6,.82), rgba(8,10,6,.5) 45%, transparent 75%); }
+.filme .fala { position: absolute; left: var(--rc-margem); bottom: 12vh; max-width: 30ch; }
+.filme .fala h2 { font-size: clamp(2rem, 1.1rem + 3.2vw, 4.4rem); line-height: 1; }
+.filme .fala p { margin-top: 16px; font-size: var(--rc-t-lead); color: #e9e1d2; }
+
+/* ---------- 3. secagem: o tempo que leva ---------- */
+.secagem { position: relative; min-height: 150vh; overflow: hidden; }
+.secagem .foto { position: absolute; inset: -12% 0; }
+.secagem .foto img { width: 100%; height: 100%; object-fit: cover; transform: translateY(calc((var(--p) - .5) * -10%)); }
+.secagem .veu { right: 0; top: 0; bottom: 0; width: min(780px, 100%); background: linear-gradient(to left, rgba(12,10,7,.84) 30%, rgba(12,10,7,.55) 65%, transparent); }
+.secagem .texto { position: sticky; top: 0; min-height: 100vh; display: grid; align-content: center; justify-items: end; padding: 0 var(--rc-margem); text-align: right; }
+.secagem .linhas { display: grid; gap: 6px; }
+.secagem .linhas p { font: 600 clamp(2.2rem, 1.2rem + 3.8vw, 5.2rem)/1.02 var(--rc-fonte-titulo); letter-spacing: -0.03em; max-width: none; font-variation-settings: "opsz" 144; }
+.secagem .pe { margin-top: 26px; color: #e6dccb; max-width: 34ch; font-size: var(--rc-t-lead); }
+
+/* ---------- 4. o pico: o fruto abre e vira chocolate ---------- */
+.pico .rc-palco { display: grid; place-items: center; background: radial-gradient(70% 60% at 50% 55%, #2a2112 0%, var(--rc-chao) 70%); }
+.pico .luz { position: absolute; inset: 0; background: radial-gradient(30% 30% at 50% 52%, rgba(240,180,60,.22), transparent 70%); opacity: clamp(0, calc((var(--p) - .3) * 2.4), 1); }
+.pico .cena-fruto { position: relative; width: min(58vh, 78vw); aspect-ratio: 1; }
+.pico .metade { position: absolute; inset: 0; }
+.pico .metade img { width: 100%; height: 100%; }
+.pico { --abre: clamp(0, calc((var(--p) - .16) / .42), 1); --some: clamp(0, calc((var(--p) - .58) / .25), 1); }
+.pico .esq { transform: translateX(calc(var(--abre) * -34vw)) rotate(calc(var(--abre) * -22deg)) scale(calc(1 - var(--some) * .25)); filter: blur(calc(var(--some) * 6px)); opacity: calc(1 - var(--some) * .7); }
+.pico .dir { transform: translateX(calc(var(--abre) * 34vw)) rotate(calc(var(--abre) * 24deg)) scale(calc(1 - var(--some) * .25)); filter: blur(calc(var(--some) * 6px)); opacity: calc(1 - var(--some) * .7); }
+.pico .choco-pos { position: absolute; inset: 12%; transform: translateY(calc((1 - var(--abre)) * 14%)) scale(calc(.35 + var(--abre) * .55 + var(--some) * .25)); opacity: clamp(0, calc(var(--abre) * 2.2 - .3), 1); }
+.pico .choco-pos img { width: 100%; height: 100%; filter: drop-shadow(0 40px 50px rgba(0,0,0,.55)); }
+.pico .de, .pico .ate { position: absolute; font: 600 clamp(2.6rem, 1rem + 6vw, 8rem)/.9 var(--rc-fonte-titulo); letter-spacing: -0.04em; font-variation-settings: "opsz" 144; }
+.pico .de { left: var(--rc-margem); top: 14vh; }
+.pico .ate { right: var(--rc-margem); bottom: 14vh; text-align: right; color: var(--rc-destaque); }
+.pico .nota { position: absolute; left: 50%; bottom: 6vh; transform: translateX(-50%); text-align: center; color: var(--rc-tinta-suave); font-size: var(--rc-t-corpo); max-width: 40ch; }
+
+/* ---------- 5. macro: a cortina abre em círculo ---------- */
+.macro .rc-palco { background: var(--rc-chao); }
+.macro .foto { position: absolute; inset: 0; clip-path: circle(calc(8% + var(--p) * 1.4 * 75%) at 50% 50%); }
+.macro .foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--p) * .2)); }
+.macro .veu { left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to top, rgba(8,6,4,.85), transparent); }
+.macro .fala { position: absolute; left: var(--rc-margem); bottom: 10vh; max-width: 26ch; }
+.macro .fala h2 { font-size: clamp(2rem, 1rem + 3.4vw, 4.6rem); line-height: 1; }
+
+/* ---------- 6. as três barras: vitrine que corre para o lado ---------- */
+.vitrine { background: var(--linho); color: var(--linho-tinta); }
+.vitrine .rc-palco { display: grid; align-content: center; }
+.vitrine .faixa { overflow: hidden; }
+.vitrine [data-rc-trilho] { gap: clamp(20px, 3vw, 48px); padding: 0 var(--rc-margem); align-items: end; }
+.vitrine .intro { width: min(420px, 78vw); align-self: center; }
+.vitrine .intro h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4.4rem); line-height: 1; }
+.vitrine .intro p { margin-top: 18px; color: var(--linho-suave); font-size: var(--rc-t-lead); }
+.peca { width: min(380px, 72vw); }
+.peca .img { border-radius: 4px; overflow: hidden; box-shadow: 0 18px 30px -14px rgba(60,40,20,.45), 0 2px 6px rgba(60,40,20,.12); }
+.peca img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.etiqueta { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin-top: 16px; font-size: .9375rem; border-top: 1.5px solid var(--linho-tinta); padding-top: 12px; }
+.etiqueta dt { color: var(--linho-suave); }
+.etiqueta dd { margin: 0; }
+.etiqueta .nome { grid-column: 1 / -1; font: 600 1.5rem/1.1 var(--rc-fonte-titulo); margin-bottom: 6px; }
+
+/* ---------- 7. fecho: a luz segue a mão ---------- */
+.fecho .rc-palco {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--rc-12); padding: 0 var(--rc-margem);
+  background: radial-gradient(38% 46% at calc(var(--lx, .72) * 100%) calc(var(--ly, .5) * 100%), #3a2a12 0%, var(--rc-chao) 72%);
+}
+.fecho h2 { font-size: clamp(2.4rem, 1.2rem + 4vw, 5.6rem); line-height: .98; max-width: 12ch; }
+.fecho p { margin-top: 20px; color: var(--rc-tinta-suave); font-size: var(--rc-t-lead); max-width: 34ch; }
+.fecho .botao {
+  display: inline-block; margin-top: 32px; background: var(--rc-destaque); color: var(--rc-tinta-destaque);
+  font: 600 1.0625rem/1 var(--rc-fonte-texto); padding: 20px 28px; border-radius: 99px; text-decoration: none;
+}
+.fecho .peca-fim img { width: min(520px, 90%); margin: 0 auto; filter: drop-shadow(0 50px 60px rgba(0,0,0,.6)); }
+.fecho small { display: block; margin-top: 40px; color: #a99f8d; font-size: .8125rem; }
+
+/* ---------- celular: composição própria ---------- */
+@media (max-width: 700px) {
+  .hero .titulo { top: 11vh; }
+  .hero .titulo::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 45%; width: min(1100px, 120%); height: 170%;
+  transform: translate(-50%, -50%); background: radial-gradient(50% 50% at 50% 50%, rgba(10,9,6,.55), transparent 72%);
+}
+.hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .fruto-hero { width: 92vw; bottom: -2vh; }
+  .hero .fundo img { object-position: 50% 50%; }
+  .filme .fala { bottom: 8vh; right: var(--rc-margem); }
+  .filme .veu { height: 70%; width: 100%; }
+  .secagem .veu { width: 100%; background: rgba(12,10,7,.62); }
+  .pico .de { top: 12vh; } .pico .ate { bottom: 7vh; } .pico .nota { display: none; }
+  .pico .esq { transform: translateX(calc(var(--abre) * -38vw)) rotate(calc(var(--abre) * -22deg)) scale(calc(.8 - var(--some) * .2)); }
+  .pico .dir { transform: translateX(calc(var(--abre) * 38vw)) rotate(calc(var(--abre) * 24deg)) scale(calc(.8 - var(--some) * .2)); }
+  .fecho .rc-palco { grid-template-columns: 1fr; align-content: center; gap: 8px; }
+  .fecho .peca-fim { order: -1; } .fecho .peca-fim img { width: 62vw; }
+}
+
+/* ---------- sem movimento: cada cena na composição final ---------- */
+[data-rc-sem-movimento] .hero .rc-palco { height: 100vh; }
+[data-rc-sem-movimento] .hero { --p: 0 !important; }
+[data-rc-sem-movimento] .filme .fala + .fala { bottom: auto; top: 14vh; }
+[data-rc-sem-movimento] .filme .veu { height: 100%; width: 100%; }
+[data-rc-sem-movimento] .filme .rc-palco, [data-rc-sem-movimento] .pico .rc-palco, [data-rc-sem-movimento] .macro .rc-palco { height: 100vh; }
+[data-rc-sem-movimento] .pico { --p: .62 !important; }
+[data-rc-sem-movimento] .vitrine .rc-palco { padding: 96px 0; }
+[data-rc-sem-movimento] .fecho .rc-palco { min-height: 100vh; }
+</style>
+</head>
+<body>
+
+<nav class="barra" aria-label="principal">
+  <a class="marca" href="#topo">Mata Funda</a>
+  <a class="acao" href="#caixa">Caixa de degustação</a>
+</nav>
+
+<main id="topo">
+
+  <!-- 1. hero: fundo, título, fruto, folhas, névoa: cada um anda num ritmo -->
+  <section class="hero" data-rc="cena" data-rc-altura="200" aria-label="Abertura">
+    <div class="rc-palco">
+      <div class="camada fundo" data-rc-prof="0.12"><img src="ativos/fundo.webp" alt="Roça de cacau ao amanhecer, com névoa e raios de sol entre as árvores"></div>
+      <div class="camada nevoa-tras" aria-hidden="true"></div>
+      <div class="titulo" data-rc-prof="0.3">
+        <h1>Chocolate que começa na árvore.</h1>
+        <p>Cacau de cabruca do sul da Bahia, fermentado, seco e torrado na própria roça.</p>
+      </div>
+      <div class="fruto-hero" data-rc-prof="0.6" aria-hidden="true">
+        <img src="ativos/fruto-esq.webp" alt=""><img src="ativos/fruto-dir.webp" alt="">
+      </div>
+      <div class="camada nevoa-frente" aria-hidden="true"></div>
+      <div class="camada folhas" data-rc-prof="1.1" aria-hidden="true"><img src="ativos/folhas.webp" alt=""></div>
+    </div>
+  </section>
+
+  <!-- 2. o filme anda com a rolagem -->
+  <section class="filme" data-rc="cena" data-rc-altura="320" aria-label="A roça">
+    <div class="rc-palco">
+      <video data-rc-filme muted playsinline preload="auto" poster="ativos/fundo.webp">
+        <source src="ativos/roca-celular.webm" type="video/webm" media="(max-width: 700px)">
+        <source src="ativos/roca-celular.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="ativos/roca.webm" type="video/webm">
+        <source src="ativos/roca.mp4" type="video/mp4">
+      </video>
+      <div class="rc-veu veu"></div>
+      <div class="fala" data-rc-janela="0.08 0.5">
+        <h2>O cacau cresce na sombra da mata.</h2>
+        <p>Na cabruca, os cacaueiros ficam embaixo das árvores nativas que já estavam aqui.</p>
+      </div>
+      <div class="fala" data-rc-janela="0.52 1">
+        <h2>A colheita é fruto por fruto.</h2>
+        <p>Só os maduros, quando a casca fica amarela ou cor de vinho.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. secagem: parágrafo quieto antes do pico -->
+  <section class="secagem" data-rc="bloco" aria-label="Fermentação e secagem">
+    <div class="foto"><img src="ativos/secagem.webp" alt="Sementes de cacau secando ao sol num barcaço de madeira" loading="lazy"></div>
+    <div class="rc-veu veu"></div>
+    <div class="texto">
+      <div class="linhas" data-rc-janela="0.22 0.5" data-rc-fica>
+        <p data-rc-palavras>Fermenta seis dias.</p>
+        <p data-rc-palavras>Seca ao sol.</p>
+        <p data-rc-palavras>Torra devagar.</p>
+      </div>
+      <p class="pe" data-rc-janela="0.4 0.6" data-rc-fica>Nenhum desses passos tem atalho. É deles que vêm as notas de fruta que você sente depois.</p>
+    </div>
+  </section>
+
+  <!-- 4. o pico: o fruto abre e o chocolate aparece -->
+  <section class="pico" data-rc="cena" data-rc-altura="380" aria-label="Do fruto ao tablete">
+    <div class="rc-palco">
+      <div class="luz" aria-hidden="true"></div>
+      <p class="de" data-rc-janela="0 0.6">Do fruto</p>
+      <div class="cena-fruto">
+        <div class="choco-pos" data-rc-inclina="14"><img src="ativos/chocolate.webp" alt="Um pedaço de chocolate amargo, com a borda quebrada"></div>
+        <div class="metade esq"><img src="ativos/fruto-esq.webp" alt=""></div>
+        <div class="metade dir"><img src="ativos/fruto-dir.webp" alt=""></div>
+      </div>
+      <p class="ate" data-rc-janela="0.42 1" data-rc-fica>ao tablete.</p>
+      <p class="nota" data-rc-janela="0.7 1" data-rc-fica>Tudo o que entra na barra cresceu a poucos metros de onde ela é feita.</p>
+    </div>
+  </section>
+
+  <!-- 5. macro: revelação em círculo -->
+  <section class="macro" data-rc="cena" data-rc-altura="200" aria-label="Textura">
+    <div class="rc-palco">
+      <div class="foto"><img src="ativos/macro.webp" alt="Borda quebrada de um tablete de chocolate, vista bem de perto" loading="lazy"></div>
+      <div class="rc-veu veu"></div>
+      <div class="fala" data-rc-janela="0.55 1" data-rc-fica>
+        <h2>Quebra seca. Brilho por igual.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. as três barras -->
+  <section class="vitrine" data-rc="cena" data-rc-altura="300" aria-label="As barras">
+    <div class="rc-palco">
+      <div class="faixa">
+        <div data-rc-trilho data-rc-trecho="0.05 0.95">
+          <div class="intro">
+            <h2>Três barras, uma roça.</h2>
+            <p>O mesmo cacau, em três pontos. Comece pela de 70 e vá subindo.</p>
+          </div>
+          <article class="peca">
+            <div class="img"><img src="ativos/barra-70.webp" alt="Barra de chocolate amargo sobre pedra de ardósia" loading="lazy"></div>
+            <dl class="etiqueta"><dt class="nome">Roça 70</dt><dt>Cacau</dt><dd>70%</dd><dt>Notas</dt><dd>Frutas vermelhas, mel de cacau</dd><dt>Peso</dt><dd>80 g</dd></dl>
+          </article>
+          <article class="peca">
+            <div class="img"><img src="ativos/barra-85.webp" alt="Barra de chocolate muito escuro partida sobre casca de cacau" loading="lazy"></div>
+            <dl class="etiqueta"><dt class="nome">Roça 85</dt><dt>Cacau</dt><dd>85%</dd><dt>Notas</dt><dd>Café torrado, madeira, final seco</dd><dt>Peso</dt><dd>80 g</dd></dl>
+          </article>
+          <article class="peca">
+            <div class="img"><img src="ativos/barra-leite.webp" alt="Barra de chocolate ao leite sobre linho cru" loading="lazy"></div>
+            <dl class="etiqueta"><dt class="nome">Roça ao leite</dt><dt>Cacau</dt><dd>45%</dd><dt>Notas</dt><dd>Caramelo, castanha</dd><dt>Peso</dt><dd>80 g</dd></dl>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. fecho -->
+  <section class="fecho" id="caixa" data-rc="cena" data-rc-altura="140" aria-label="Caixa de degustação">
+    <div class="rc-palco" data-rc-luz>
+      <div>
+        <h2 data-rc-janela="0 1" data-rc-fica>Uma caixa com as três, para provar devagar.</h2>
+        <p data-rc-janela="0 1" data-rc-fica>Chega com um cartão que conta de que parte da roça veio cada lote.</p>
+        <a class="botao" href="#caixa" data-rc-ima="90">Pedir a caixa de degustação</a>
+        <small>Mata Funda é uma marca fictícia. Exemplo de filme contínuo do kit rolagem-cinema.</small>
+      </div>
+      <div class="peca-fim" data-rc-prof="0.4"><img src="ativos/chocolate.webp" alt="" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<script src="../../skill/rolagem-cinema/motor/rolagem.js"></script>
+</body>
+</html>

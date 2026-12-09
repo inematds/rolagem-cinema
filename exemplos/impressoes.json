@@ -1,0 +1,42 @@
+[
+  {
+    "nome": "pausa",
+    "estrutura": "poster tipografico",
+    "navegacao": "marca dentro da composicao, sem barra fixa",
+    "abertura": "uma palavra do tamanho da tela",
+    "sequencia": "abertura, cena, bloco, cena com cortina, cena, bloco em lista, fecho invertido",
+    "fecho": "a menor letra do site e um link sublinhado em fundo escuro",
+    "assinatura": "o barulho de notificacoes congela quando a palavra Uma chega",
+    "data": "2026-12-09"
+  },
+  {
+    "nome": "fecha-mes",
+    "estrutura": "palco dividido",
+    "navegacao": "o divisor e a navegacao, com os dias de cada lado",
+    "abertura": "50/50 com os dois titulos legiveis",
+    "sequencia": "uma cena longa com quatro etapas espelhadas e colapso",
+    "fecho": "o divisor corre ate a borda e o lado automatico toma a tela",
+    "assinatura": "divisor que segue a rolagem mas pode ser arrastado para comparar",
+    "data": "2026-12-09"
+  },
+  {
+    "nome": "mata-funda",
+    "estrutura": "filme continuo",
+    "navegacao": "barra minima com marca e uma acao",
+    "abertura": "hero em camadas com fundo, titulo, fruto, folhas e nevoa",
+    "sequencia": "camadas, filme, bloco com palavras, cena pico, cortina circular, trilho, fecho com luz",
+    "fecho": "luz que segue o ponteiro e botao que puxa",
+    "assinatura": "o fruto abre ao meio e o chocolate sobe de dentro dele",
+    "data": "2026-12-09"
+  },
+  {
+    "nome": "atelie-norte",
+    "estrutura": "galeria catalogo",
+    "navegacao": "indice lateral das cinco pecas que salta direto para cada uma e marca a atual",
+    "abertura": "tigela recortada pousada sobre mesa de madeira ja com etiqueta de museu",
+    "sequencia": "tigela em profundidade, caneca que inclina, prato girando no torno, travessa deslizando para o lado, vaso com o chao escurecendo, encomenda",
+    "fecho": "encomenda diagramada como sexta etiqueta de museu, que permanece",
+    "assinatura": "o prato gira no torno conforme a rolagem, borra com a velocidade e sai do torno quando ela termina",
+    "data": "2026-12-09"
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+conferencia/
+.env
+exemplos/*/ativos/brutos/
+longrun/
+handoffs/
+*.codex.log
+.fonte-proibida.txt

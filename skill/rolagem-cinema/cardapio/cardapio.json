@@ -1,0 +1,65 @@
+{
+  "estruturas": [
+    { "id": "filme-continuo", "nome": "Filme contínuo", "serve": "produto, lançamento, um argumento com um arco só", "sensacao": "empurrar um filme com a mão", "exemplo": "mata-funda", "midia": "alta" },
+    { "id": "editorial", "nome": "Editorial em capítulos", "serve": "método, manifesto, história de fundador, curso", "sensacao": "virar páginas de revista", "exemplo": null, "midia": "media" },
+    { "id": "superficie-viva", "nome": "Superfície viva", "serve": "software e ferramentas: a demonstração é o argumento", "sensacao": "operar a coisa", "exemplo": null, "midia": "nenhuma" },
+    { "id": "mundo-continuo", "nome": "Mundo contínuo", "serve": "viagem por um lugar ou processo físico", "sensacao": "atravessar um espaço sem cortes", "exemplo": null, "midia": "muito alta" },
+    { "id": "poster-tipografico", "nome": "Pôster tipográfico", "serve": "marca cujo ativo é uma frase; sem boas imagens", "sensacao": "palavras em tamanhos muito diferentes", "exemplo": "pausa", "midia": "nenhuma" },
+    { "id": "galeria", "nome": "Galeria / catálogo", "serve": "linha de produtos, portfólio, cardápio", "sensacao": "andar por uma sala", "exemplo": null, "midia": "media" },
+    { "id": "palco-dividido", "nome": "Palco dividido", "serve": "antes × depois, manual × automático", "sensacao": "ver uma balança pender", "exemplo": "fecha-mes", "midia": "nenhuma" },
+    { "id": "corte-ritmico", "nome": "Corte rítmico", "serve": "moda de rua, esporte, evento, música, bebida", "sensacao": "um corte por segundo", "exemplo": null, "midia": "alta" }
+  ],
+  "formatos": [
+    { "id": "produto", "nome": "Página de produto físico", "estrutura": "filme-continuo", "mundo": "cinema-escuro" },
+    { "id": "software", "nome": "Lançamento de app ou software", "estrutura": "superficie-viva", "mundo": "desenho-tecnico" },
+    { "id": "servico", "nome": "Serviço / consultoria", "estrutura": "palco-dividido", "mundo": "editorial-claro" },
+    { "id": "manifesto", "nome": "Manifesto / marca com uma frase", "estrutura": "poster-tipografico", "mundo": "nenhum" },
+    { "id": "portfolio", "nome": "Portfólio", "estrutura": "galeria", "mundo": "editorial-claro" },
+    { "id": "cardapio", "nome": "Cardápio / linha de produtos", "estrutura": "galeria", "mundo": "documental" },
+    { "id": "origem", "nome": "História de origem / método", "estrutura": "editorial", "mundo": "documental" },
+    { "id": "viagem", "nome": "Viagem / lugar / processo físico", "estrutura": "mundo-continuo", "mundo": "documental" },
+    { "id": "evento", "nome": "Evento / festival / show", "estrutura": "corte-ritmico", "mundo": "noturno" },
+    { "id": "comparacao", "nome": "Antes e depois / comparação", "estrutura": "palco-dividido", "mundo": "editorial-claro" },
+    { "id": "curso", "nome": "Página de curso ou aula", "estrutura": "editorial", "mundo": "editorial-claro" },
+    { "id": "pessoal", "nome": "Página pessoal / criador", "estrutura": "filme-continuo", "mundo": "editorial-claro" }
+  ],
+  "mundos": [
+    { "id": "cinema-escuro", "nome": "Cinema escuro", "estilo": "fotografia de cinema em luz baixa, uma fonte de luz lateral dura, sombras profundas, preto que não é preto puro, grão fino" },
+    { "id": "editorial-claro", "nome": "Editorial claro", "estilo": "fotografia editorial de revista, luz difusa de janela grande, fundos claros, cores calmas, nitidez alta" },
+    { "id": "documental", "nome": "Documental natural", "estilo": "fotografia documental com luz natural do lugar, sem retoque, texturas reais, câmera na altura dos olhos" },
+    { "id": "luz-dura", "nome": "Luz dura gráfica", "estilo": "luz de sol dura ao meio-dia, sombras recortadas e geométricas, cores saturadas chapadas, céu limpo" },
+    { "id": "macro", "nome": "Macro textura", "estilo": "macro extremo, profundidade de campo rasíssima, textura do material em primeiro plano, luz rasante" },
+    { "id": "arquitetonico", "nome": "Arquitetônico", "estilo": "fotografia de arquitetura, lente sem distorção, linhas verticais retas, luz suave da manhã, volumes limpos" },
+    { "id": "noturno", "nome": "Noturno", "estilo": "noite na cidade, luz artificial colorida, asfalto molhado refletindo, alto contraste" },
+    { "id": "desenho-tecnico", "nome": "Desenho técnico", "estilo": "desenho técnico de linhas finas, vista explodida, papel claro, uma cor de destaque" },
+    { "id": "nenhum", "nome": "Nenhuma imagem (só tipografia ou interface)", "estilo": "" }
+  ],
+  "esteticas": [
+    { "id": "premium-minimo", "nome": "Premium mínimo" },
+    { "id": "editorial", "nome": "Editorial" },
+    { "id": "denso", "nome": "Denso" },
+    { "id": "brutalista", "nome": "Brutalista" },
+    { "id": "maximalista", "nome": "Maximalista" },
+    { "id": "ludico", "nome": "Lúdico" },
+    { "id": "retro", "nome": "Retrô" }
+  ],
+  "geradores": [
+    { "id": "codigo", "nome": "Só código (sem imagem gerada)", "imagem": false, "video": false },
+    { "id": "minhas", "nome": "Minhas fotos e vídeos", "imagem": true, "video": true },
+    { "id": "codex", "nome": "Codex image_gen (assinatura ChatGPT)", "imagem": true, "video": false },
+    { "id": "agnes", "nome": "Agnes", "imagem": true, "video": true },
+    { "id": "seedance", "nome": "Seedance", "imagem": false, "video": true },
+    { "id": "kling", "nome": "Kling", "imagem": true, "video": true },
+    { "id": "veo", "nome": "Veo", "imagem": true, "video": true },
+    { "id": "outro", "nome": "Outro gerador (mesmo contrato)", "imagem": true, "video": true }
+  ],
+  "fontes": [
+    { "clima": "Quente, artesanal", "titulo": "Fraunces", "texto": "Hanken Grotesk" },
+    { "clima": "Contemporâneo forte", "titulo": "Bricolage Grotesque", "texto": "Instrument Sans" },
+    { "clima": "Técnico, preciso", "titulo": "Familjen Grotesk", "texto": "Inter Tight" },
+    { "clima": "Editorial clássico", "titulo": "Newsreader", "texto": "Source Sans 3" },
+    { "clima": "Esportivo", "titulo": "Archivo", "texto": "Archivo" },
+    { "clima": "Elegante", "titulo": "Cormorant Garamond", "texto": "Manrope" },
+    { "clima": "Brutalista", "titulo": "Space Grotesk", "texto": "Space Mono" }
+  ]
+}

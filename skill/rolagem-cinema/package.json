@@ -1,0 +1,12 @@
+{
+  "name": "rolagem-cinema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas do kit rolagem-cinema: servidor local e verificador por navegador",
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "^1.63.0",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fecha Mês — o fechamento do mês no dia 1</title>
+<meta name="description" content="Exemplo do kit rolagem-cinema: estrutura palco dividido, com interface que funciona sobre dados de exemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../skill/rolagem-cinema/motor/rolagem.css">
+<style>
+:root {
+  --rc-chao: #10241f;
+  --rc-tinta: #eef5f1;
+  --rc-tinta-suave: #a9c2b8;
+  --rc-destaque: #7ef0b8;
+  --rc-tinta-destaque: #062118;
+  --rc-fonte-titulo: "Familjen Grotesk", system-ui, sans-serif;
+  --rc-fonte-texto: "Inter Tight", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --papel: #ebe7de;           /* lado manual */
+  --papel-tinta: #1d1b17;
+  --papel-suave: #5c564b;
+  --papel-linha: #cfc8ba;
+  --alerta: #b4421f;
+
+  --verde: #10241f;           /* lado automático */
+  --verde-2: #173630;
+  --verde-linha: #2b5047;
+  --div: 50;                  /* posição do divisor, em % (a página calcula) */
+}
+body { background: var(--verde); }
+
+/* ---------- palco dividido ---------- */
+.palco { display: grid; grid-template-columns: calc(var(--div) * 1%) 0 1fr; height: 100%; }
+.lado { position: relative; overflow: hidden; min-width: 0; }
+.manual { background: var(--papel); color: var(--papel-tinta); }
+.auto { background: var(--verde); color: var(--rc-tinta); }
+.lado .dentro { position: absolute; inset: 0; padding: clamp(72px, 11vh, 120px) clamp(20px, 4vw, 64px) clamp(24px, 5vh, 56px); }
+.manual .dentro { right: 0; left: auto; width: max(50vw, 100%); }
+.auto .dentro { width: max(50vw, 100%); }
+
+/* divisor = a navegação da página */
+.divisor { position: relative; z-index: 4; }
+.divisor .linha { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--rc-destaque); }
+.pega {
+  position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+  display: grid; gap: 10px; justify-items: center;
+  font: 500 .75rem/1 var(--mono); letter-spacing: .04em;
+  touch-action: none; cursor: ew-resize; user-select: none;
+}
+.pega .botao {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--rc-destaque); color: var(--rc-tinta-destaque);
+  display: grid; place-items: center; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.pega .rotulo { padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+.pega .rotulo.esq { background: var(--papel-tinta); color: var(--papel); }
+.pega .rotulo.dir { background: var(--rc-destaque); color: var(--rc-tinta-destaque); }
+.topo-lado {
+  position: absolute; top: clamp(20px, 3.5vh, 32px); display: flex; gap: 10px; align-items: center;
+  font: 500 .8125rem/1 var(--mono); letter-spacing: .02em;
+}
+.manual .topo-lado { right: clamp(20px, 4vw, 64px); opacity: clamp(0, calc((var(--div) - 24) / 10), 1); }
+.pega { opacity: clamp(0, calc((var(--div) - 8) / 10), 1); }
+.auto .topo-lado { left: clamp(20px, 4vw, 64px); }
+.marca-fm { font: 700 1.0625rem/1 var(--rc-fonte-titulo); letter-spacing: -0.01em; color: var(--rc-tinta); }
+
+/* etapas: cada lado tem as mesmas 4, na mesma janela */
+.etapa { position: absolute; inset: clamp(72px, 11vh, 120px) clamp(20px, 4vw, 64px) clamp(24px, 5vh, 56px); display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 28px); }
+.etapa h2 { font-size: clamp(1.9rem, 1rem + 3.1vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 13ch; }
+.etapa .apoio { font-size: clamp(1rem, .9rem + .35vw, 1.1875rem); line-height: 1.5; max-width: 40ch; }
+.manual .apoio { color: var(--papel-suave); }
+.auto .apoio { color: var(--rc-tinta-suave); }
+.dia { font: 500 .8125rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.manual .dia { color: var(--alerta); }
+.auto .dia { color: var(--rc-destaque); }
+
+/* tabela manual que se preenche devagar */
+.planilha { font: 400 .8125rem/1.25 var(--mono); border-top: 1px solid var(--papel-tinta); max-width: 560px; }
+.planilha .l { display: grid; grid-template-columns: 7ch 1fr 10ch 3ch; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--papel-linha); }
+.planilha .l span:nth-child(3) { text-align: right; }
+.planilha .l.vazia span { color: transparent; background: repeating-linear-gradient(90deg, var(--papel-linha) 0 6px, transparent 6px 10px); height: .8em; align-self: center; }
+.planilha .cursor { display: inline-block; width: .55em; height: 1em; background: var(--papel-tinta); vertical-align: -2px; animation: pisca 1s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+
+/* lista automática */
+.lista { font: 400 .8125rem/1.25 var(--mono); max-width: 560px; border-top: 1px solid var(--verde-linha); }
+.lista .l { display: grid; grid-template-columns: 7ch 1fr 10ch 2ch; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--verde-linha); }
+.lista .l span:nth-child(3) { text-align: right; }
+.lista .ok { color: var(--rc-destaque); }
+
+/* placar */
+.placar { display: flex; gap: clamp(20px, 3vw, 48px); align-items: end; flex-wrap: wrap; }
+.placar .n { font: 600 clamp(3.4rem, 1.6rem + 6.4vw, 8.5rem)/.9 var(--rc-fonte-titulo); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.placar .de { font: 500 .875rem/1.3 var(--mono); max-width: 16ch; }
+.manual .placar .de { color: var(--papel-suave); }
+.auto .placar .de { color: var(--rc-tinta-suave); }
+
+/* pendências com decisão de verdade */
+.pendencias { display: grid; gap: 10px; max-width: 520px; }
+.pend { border: 1px solid var(--verde-linha); background: var(--verde-2); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; }
+.pend .o-que { font: 500 .875rem/1.35 var(--mono); }
+.pend .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.pend button {
+  font: 600 .875rem/1 var(--rc-fonte-texto); padding: 10px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--verde-linha); background: transparent; color: var(--rc-tinta);
+}
+.pend button.sim { background: var(--rc-destaque); color: var(--rc-tinta-destaque); border-color: var(--rc-destaque); }
+.pend.resolvida { opacity: .55; }
+.pend.resolvida .acoes { display: none; }
+.pend .feito { display: none; font: 500 .8125rem/1 var(--mono); color: var(--rc-destaque); }
+.pend.resolvida .feito { display: block; }
+
+/* calendário de dias gastos */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 380px; }
+.cal i { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font: 500 .75rem/1 var(--mono); font-style: normal; }
+.manual .cal i { border: 1px solid var(--papel-linha); color: var(--papel-suave); }
+.manual .cal i.gasto { background: var(--papel-tinta); color: var(--papel); border-color: var(--papel-tinta); }
+.auto .cal i { border: 1px solid var(--verde-linha); color: var(--rc-tinta-suave); }
+.auto .cal i.gasto { background: var(--rc-destaque); color: var(--rc-tinta-destaque); border-color: var(--rc-destaque); }
+
+/* fecho: o lado que ganhou toma a tela */
+.fecho {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: start;
+  padding: 0 clamp(24px, 8vw, 140px); gap: 24px;
+  opacity: clamp(0, calc((var(--p) - .9) * 12), 1);
+  pointer-events: none;
+}
+.fecho.ativo { pointer-events: auto; }
+.fecho h2 { font-size: clamp(2.6rem, 1.2rem + 6vw, 7.5rem); letter-spacing: -0.045em; line-height: .95; max-width: 12ch; }
+.fecho p { color: var(--rc-tinta-suave); font-size: var(--rc-t-lead); max-width: 40ch; }
+.fecho a {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+  background: var(--rc-destaque); color: var(--rc-tinta-destaque); text-decoration: none;
+  font: 600 1.0625rem/1 var(--rc-fonte-texto); padding: 18px 24px; border-radius: 10px;
+}
+.fecho a:hover { background: #a2f6cd; }
+.tag { font: 500 .6875rem/1 var(--mono); color: var(--rc-tinta-suave); border: 1px solid var(--verde-linha); border-radius: 99px; padding: 5px 8px; }
+.fecho .nota { font: 400 .8125rem/1.5 var(--mono); color: var(--rc-tinta-suave); max-width: 52ch; margin-top: 24px; }
+
+/* ---------- celular: o palco divide em cima e embaixo ---------- */
+@media (max-width: 760px) {
+  .palco { grid-template-columns: 1fr; grid-template-rows: calc(var(--div) * 1%) 0 1fr; }
+  .manual .dentro, .auto .dentro { width: 100%; left: 0; right: 0; }
+  .manual .dentro { top: auto; bottom: 0; height: max(50svh, 100%); }
+  .auto .dentro { height: max(50svh, 100%); }
+  .lado .dentro { padding: 52px 20px 16px; }
+  .etapa { inset: 52px 20px 16px; gap: 10px; }
+  .etapa h2 { font-size: clamp(1.4rem, 6.6vw, 2rem); max-width: 18ch; }
+  .etapa .apoio { font-size: .9375rem; }
+  .planilha, .lista { font-size: .6875rem; }
+  .planilha .l:nth-child(n+5), .lista .l:nth-child(n+5) { display: none; }
+  .placar .n { font-size: 2.6rem; }
+  .divisor .linha { top: -1px; bottom: auto; left: 0; right: 0; width: auto; height: 2px; }
+  .pega { top: 0; left: 50%; grid-auto-flow: column; }
+  .cal { max-width: 230px; gap: 4px; }
+  .pend { padding: 10px 12px; } .pend .o-que { font-size: .75rem; }
+  .esconde-celular { display: none; }
+  .topo-lado { top: 16px; }
+  .manual .topo-lado { right: auto; left: 20px; }
+  .auto .topo-lado { top: 34px; opacity: clamp(0, max(calc((var(--div) - 45) / 5), calc((8 - var(--div)) / 5)), 1); }
+  .auto .etapa, .auto .lado .dentro { padding-top: 0; } .auto .etapa { top: 64px; }
+  .pend button { padding: 8px 10px; font-size: .8125rem; }
+  .pend .acoes { flex-wrap: nowrap; }
+}
+
+/* ---------- sem movimento: as etapas em fila, lado a lado, sem divisor andando ---------- */
+[data-rc-sem-movimento] .palco { grid-template-columns: 1fr 0 1fr; }
+[data-rc-sem-movimento] .lado .dentro, [data-rc-sem-movimento] .etapa { position: static; width: auto; height: auto; }
+[data-rc-sem-movimento] .lado .dentro { padding-top: 96px; display: grid; gap: 64px; }
+[data-rc-sem-movimento] .fecho { position: static; opacity: 1; pointer-events: auto; padding: 96px clamp(24px, 8vw, 140px); background: var(--verde); }
+[data-rc-sem-movimento] .pega { display: none; }
+@media (max-width: 760px) { [data-rc-sem-movimento] .palco { grid-template-columns: 1fr; grid-template-rows: auto 0 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="cena" data-rc="cena" data-rc-altura="900" aria-label="Fechar o mês, dos dois jeitos">
+    <div class="rc-palco">
+      <div class="palco">
+
+        <!-- LADO MANUAL -->
+        <div class="lado manual" aria-label="Do jeito de sempre">
+          <div class="topo-lado"><span>Do jeito de sempre</span></div>
+          <div class="dentro">
+            <div class="etapa" data-rc-janela="0 0.23">
+              <span class="dia">Dia 1 · 08h</span>
+              <h2>Começa a caça aos comprovantes.</h2>
+              <p class="apoio">Extrato de um banco em PDF, do outro em planilha, notas no e-mail, recibos no grupo da equipe.</p>
+              <div class="planilha" id="planilha" aria-label="planilha sendo preenchida à mão"></div>
+            </div>
+            <div class="etapa" data-rc-janela="0.21 0.45">
+              <span class="dia">Dia 3</span>
+              <h2>Linha por linha, à mão.</h2>
+              <div class="placar"><span class="n" id="manual-n">0</span><span class="de">lançamentos conferidos de <b id="manual-total">0</b></span></div>
+              <p class="apoio">Cada linha do extrato procurada na planilha. Valor que não bate volta para o começo.</p>
+            </div>
+            <div class="etapa" data-rc-janela="0.43 0.67">
+              <span class="dia">Dia 5</span>
+              <h2>Sobram as que ninguém sabe o que são.</h2>
+              <p class="apoio">Um PIX sem descrição e uma tarifa que apareceu duas vezes. Vira mensagem para três pessoas.</p>
+              <div class="placar"><span class="n" id="manual-duvidas">2</span><span class="de">dúvidas esperando resposta por e-mail</span></div>
+            </div>
+            <div class="etapa" data-rc-janela="0.65 0.87">
+              <span class="dia">Dia 7</span>
+              <h2>Uma semana do mês foi embora.</h2>
+              <div class="cal" id="cal-manual" aria-label="dias do mês gastos no fechamento manual"></div>
+              <p class="apoio esconde-celular">E no mês que vem começa tudo de novo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIVISOR -->
+        <div class="divisor" aria-hidden="true">
+          <span class="linha"></span>
+          <div class="pega" id="pega" title="Arraste para comparar">
+            <span class="rotulo esq" id="rot-esq">dia 1</span>
+            <span class="botao">⇆</span>
+            <span class="rotulo dir" id="rot-dir">dia 1</span>
+          </div>
+        </div>
+
+        <!-- LADO AUTOMÁTICO -->
+        <div class="lado auto" aria-label="Com o Fecha Mês">
+          <div class="topo-lado"><span class="marca-fm">Fecha Mês</span><span class="tag">dados de exemplo</span></div>
+          <div class="dentro">
+            <div class="etapa" data-rc-janela="0 0.23">
+              <span class="dia">Dia 1 · 08h</span>
+              <h2>Os comprovantes já chegaram.</h2>
+              <p class="apoio">Os bancos mandam o extrato direto; as notas entram pelo e-mail de sempre.</p>
+              <div class="lista" id="lista" aria-label="lançamentos conciliados automaticamente"></div>
+            </div>
+            <div class="etapa" data-rc-janela="0.21 0.45">
+              <span class="dia">Dia 1 · 08h04</span>
+              <h2>Conferido sozinho.</h2>
+              <div class="placar"><span class="n" id="auto-n">0</span><span class="de">de <b id="auto-total">0</b> lançamentos batidos com a nota certa</span></div>
+              <p class="apoio">Valor, data e favorecido comparados com cada nota. O que bate, fecha.</p>
+            </div>
+            <div class="etapa" data-rc-janela="0.43 0.67">
+              <span class="dia">Dia 1 · 08h05</span>
+              <h2>Só sobra o que precisa de você.</h2>
+              <div class="pendencias" id="pendencias"></div>
+            </div>
+            <div class="etapa" data-rc-janela="0.65 0.87">
+              <span class="dia">Dia 1 · 11h</span>
+              <h2>O mês fechou antes do almoço.</h2>
+              <div class="cal" id="cal-auto" aria-label="dias do mês gastos com o Fecha Mês"></div>
+              <p class="apoio esconde-celular">O resto do mês volta para o trabalho que importa.</p>
+            </div>
+          </div>
+          <div class="fecho" id="fecho">
+            <h2>Feche o mês no dia 1.</h2>
+            <p>Mande o extrato de um mês já fechado. Em minutos você vê o que teria batido sozinho e o que teria sobrado para você decidir.</p>
+            <a href="#testar" id="testar">Testar com o extrato de um mês</a>
+            <small class="nota">Fecha Mês é uma marca fictícia. Os lançamentos desta página são dados de exemplo gerados e conciliados aqui mesmo, no seu navegador.</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../skill/rolagem-cinema/motor/rolagem.js"></script>
+<script>
+/* Lógica de verdade sobre dados de exemplo: 214 lançamentos gerados aqui,
+   conciliados por valor + data + favorecido contra as notas; o que não bate vira pendência. */
+(function () {
+  var cena = document.getElementById("cena");
+  var raiz = document.documentElement;
+
+  // gerador determinístico (mesmos dados a cada visita)
+  var s = 7;
+  function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+  var fav = ["Papelaria Centro", "Energia Sul", "Aluguel sala 4", "Contabilidade", "Internet Fibra", "Correios", "Cliente Lima", "Cliente Rocha", "Software de gestão", "Transportadora", "Cliente Prado", "Água e esgoto"];
+  var lanc = [];
+  for (var i = 0; i < 214; i++) {
+    var v = Math.round((rnd() * 3800 + 40) * 100) / 100;
+    lanc.push({ dia: 1 + Math.floor(rnd() * 28), fav: fav[Math.floor(rnd() * fav.length)], valor: rnd() < 0.35 ? v : -v });
+  }
+  // as notas: uma para cada lançamento, menos dois casos que precisam de gente
+  var notas = lanc.map(function (l, k) { return { dia: l.dia, fav: l.fav, valor: l.valor, id: k }; });
+  notas.splice(57, 1);                                     // PIX sem nota
+  lanc[57].fav = "PIX recebido (sem descrição)";
+  lanc.push({ dia: lanc[131].dia, fav: "Tarifa bancária", valor: -lanc[131].valor > 0 ? lanc[131].valor : -38.9 });
+  notas.push({ dia: lanc[lanc.length - 1].dia, fav: "Tarifa bancária", valor: lanc[lanc.length - 1].valor, id: "t" });
+  lanc.push({ dia: lanc[lanc.length - 1].dia, fav: "Tarifa bancária", valor: lanc[lanc.length - 1].valor });   // duplicada
+  var usadas = new Set(), batidos = [], pend = [];
+  lanc.forEach(function (l, k) {
+    var n = notas.find(function (n, j) { return !usadas.has(j) && n.valor === l.valor && n.fav === l.fav && Math.abs(n.dia - l.dia) <= 2; });
+    if (n) { usadas.add(notas.indexOf(n)); batidos.push(l); } else pend.push(l);
+  });
+  var total = lanc.length;
+
+  function brl(v) { return (v < 0 ? "−" : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR", { minimumFractionDigits: 2 }); }
+  function dd(d) { return String(d).padStart(2, "0") + "/11"; }
+
+  document.getElementById("manual-total").textContent = total;
+  document.getElementById("auto-total").textContent = total;
+
+  // planilha manual: linhas aparecem uma a uma, devagar
+  var planilha = document.getElementById("planilha");
+  var lista = document.getElementById("lista");
+  var mostrar = lanc.slice(0, 8);
+  mostrar.forEach(function (l) {
+    planilha.insertAdjacentHTML("beforeend", '<div class="l vazia"><span>' + dd(l.dia) + '</span><span>' + l.fav + '</span><span>' + brl(l.valor) + '</span><span>?</span></div>');
+    lista.insertAdjacentHTML("beforeend", '<div class="l"><span>' + dd(l.dia) + '</span><span>' + l.fav + '</span><span>' + brl(l.valor) + '</span><span class="ok">✓</span></div>');
+  });
+  var linhasPlan = planilha.querySelectorAll(".l");
+
+  // pendências com botões que funcionam
+  var pendBox = document.getElementById("pendencias");
+  var textos = {
+    "PIX recebido (sem descrição)": ["É do Cliente Prado", "Separar para perguntar"],
+    "Tarifa bancária": ["É cobrança em dobro: contestar", "Está certo, lançar"]
+  };
+  pend.forEach(function (l, k) {
+    var t = textos[l.fav] || ["Aceitar", "Separar"];
+    pendBox.insertAdjacentHTML("beforeend",
+      '<div class="pend"><div class="o-que">' + dd(l.dia) + ' · ' + l.fav + ' · ' + brl(l.valor) + '</div>' +
+      '<div class="acoes"><button class="sim" type="button">' + t[0] + '</button><button type="button">' + t[1] + '</button></div>' +
+      '<div class="feito">Resolvido. Entrou no fechamento.</div></div>');
+  });
+  pendBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    b.closest(".pend").classList.add("resolvida");
+    var falta = pendBox.querySelectorAll(".pend:not(.resolvida)").length;
+    document.getElementById("rot-dir").textContent = falta ? "falta " + falta : "fechado";
+  });
+
+  // calendários: 7 dias gastos à mão, meio dia com o Fecha Mês
+  function cal(id, gastos) {
+    var c = document.getElementById(id);
+    for (var d = 1; d <= 14; d++) c.insertAdjacentHTML("beforeend", "<i>" + d + "</i>");
+    return c.querySelectorAll("i");
+  }
+  var calM = cal("cal-manual"), calA = cal("cal-auto");
+
+  // divisor: segue a rolagem, mas dá para arrastar (assinatura desta página)
+  var arrastando = false, divArrasto = null, divRolagem = 50;
+  var pega = document.getElementById("pega");
+  var celular = matchMedia("(max-width: 760px)");
+  function aplicaDiv() {
+    var d = divArrasto !== null ? divArrasto : divRolagem;
+    raiz.style.setProperty("--div", d.toFixed(2));
+  }
+  pega.addEventListener("pointerdown", function (e) { arrastando = true; pega.setPointerCapture(e.pointerId); });
+  pega.addEventListener("pointermove", function (e) {
+    if (!arrastando) return;
+    var r = cena.querySelector(".palco").getBoundingClientRect();
+    var f = celular.matches ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+    divArrasto = Math.max(12, Math.min(88, f * 100)); aplicaDiv();
+  });
+  function solta() {
+    if (!arrastando) return; arrastando = false;
+    // volta macio para onde a rolagem manda
+    var ini = divArrasto, t0 = performance.now();
+    (function volta(t) {
+      var k = Math.min(1, (t - t0) / 450); k = 1 - Math.pow(1 - k, 3);
+      divArrasto = ini + (divRolagem - ini) * k; aplicaDiv();
+      if (k < 1 && !arrastando) requestAnimationFrame(volta); else if (k >= 1) { divArrasto = null; aplicaDiv(); }
+    })(t0);
+  }
+  pega.addEventListener("pointerup", solta); pega.addEventListener("pointercancel", solta);
+
+  var fecho = document.getElementById("fecho");
+  function janela(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
+
+  Rolagem.ao(cena, function (p) {
+    // etapa 1: a planilha se preenche devagar; a lista já está pronta
+    var q1 = janela(p, 0.02, 0.2);
+    var cheias = Math.floor(q1 * mostrar.length * 0.6);     // à mão não dá tempo de chegar ao fim
+    linhasPlan.forEach(function (l, k) {
+      l.classList.toggle("vazia", k >= cheias);
+      var marca = l.lastChild; marca.innerHTML = k < cheias ? "✓" : (k === cheias ? '<span class="cursor"></span>' : "?");
+    });
+    // etapa 2: contadores
+    var q2 = janela(p, 0.24, 0.4);
+    document.getElementById("manual-n").textContent = Math.round(q2 * 61);
+    document.getElementById("auto-n").textContent = Math.round(Math.min(1, q2 * 3) * batidos.length);
+    // etapa 4: dias gastos
+    var q4 = janela(p, 0.68, 0.8);
+    calM.forEach(function (i, k) { i.classList.toggle("gasto", k < Math.round(q4 * 7)); });
+    calA.forEach(function (i, k) { i.classList.toggle("gasto", k === 0 && q4 > 0.1); });
+    // rótulos do divisor
+    var diaM = p < 0.22 ? 1 : p < 0.44 ? 3 : p < 0.66 ? 5 : 7;
+    document.getElementById("rot-esq").textContent = "dia " + diaM;
+    if (!pendBox.querySelector(".resolvida")) document.getElementById("rot-dir").textContent = p < 0.66 ? "dia 1" : "dia 1 · fechado";
+    // o colapso: o divisor corre até a borda e o lado que ganhou toma a tela
+    var qc = janela(p, 0.86, 0.95);
+    divRolagem = 50 * (1 - qc * qc * (3 - 2 * qc));
+    if (Rolagem.semMovimento) divRolagem = 50;
+    aplicaDiv();
+    fecho.classList.toggle("ativo", p > 0.93);
+  });
+})();
+</script>
+</body>
+</html>

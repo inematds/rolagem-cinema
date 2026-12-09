@@ -1,0 +1,13 @@
+{
+  "nome": "fecha-mes",
+  "estrutura": "palco dividido",
+  "navegacao": "o divisor e a navegacao, com os dias de cada lado",
+  "abertura": "50/50 com os dois titulos legiveis",
+  "sequencia": "uma cena longa com quatro etapas espelhadas e colapso",
+  "fecho": "o divisor corre ate a borda e o lado automatico toma a tela",
+  "assinatura": "divisor que segue a rolagem mas pode ser arrastado para comparar",
+  "estilo": { "mundo": "interface (sem foto)", "estetica": "denso", "fontes": "Familjen Grotesk + Inter Tight + IBM Plex Mono" },
+  "gerador": "nenhum",
+  "pico": "as duas pendencias resolvidas com um clique enquanto o outro lado ainda esta no dia 5",
+  "frase": "e o site onde voce ve o mes fechar no dia 1 do lado de la e no dia 7 do lado de ca"
+}

@@ -1,0 +1,121 @@
+/*!
+ * rolagem.css — base do kit rolagem-cinema (INEMA.CLUB, licença MIT)
+ * Tema por variáveis: troque os valores em :root na sua página, não aqui.
+ */
+:root {
+  /* seis papéis de cor + um destaque */
+  --rc-chao: #0e0d0c;          /* fundo da página (nunca preto puro) */
+  --rc-superficie: #1a1816;    /* cartões, painéis */
+  --rc-tinta: #f2ede6;         /* texto principal */
+  --rc-tinta-suave: #b4aa9d;   /* texto secundário: tingido, não cinza puro */
+  --rc-destaque: #ff6a3d;      /* uma cor de ação só */
+  --rc-tinta-destaque: #160f0b;/* texto em cima do destaque */
+  --rc-fundo: var(--rc-chao);  /* o motor muda este com data-rc-fundo */
+
+  --rc-fonte-titulo: system-ui, sans-serif;
+  --rc-fonte-texto: system-ui, sans-serif;
+
+  /* espaço em múltiplos de 4px; respiro fluido para o celular não herdar o ar do desktop */
+  --rc-1: 4px; --rc-2: 8px; --rc-3: 12px; --rc-4: 16px; --rc-6: 24px;
+  --rc-8: 32px; --rc-12: 48px; --rc-16: 64px; --rc-24: 96px;
+  --rc-respiro: clamp(64px, 12vh, 160px);
+  --rc-margem: clamp(20px, 5vw, 72px);
+
+  /* tipografia: o tracking fecha quando o tamanho cresce */
+  --rc-t-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --rc-t-lead: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --rc-t-titulo: clamp(2.25rem, 1.4rem + 4vw, 5.5rem);
+  --rc-t-gigante: clamp(4rem, 2rem + 14vw, 16rem);
+  --rc-medida: 62ch;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--rc-fundo);
+  color: var(--rc-tinta);
+  font-family: var(--rc-fonte-texto);
+  font-size: var(--rc-t-corpo);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0s;
+}
+img, video, canvas, svg { display: block; max-width: 100%; }
+h1, h2, h3 {
+  font-family: var(--rc-fonte-titulo);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; max-width: var(--rc-medida); text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--rc-destaque); outline-offset: 3px; }
+
+/* ---------- cena presa ---------- */
+[data-rc="cena"] { position: relative; height: var(--rc-altura, 300vh); --p: 0; }
+.rc-palco {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+}
+[data-rc="bloco"] { position: relative; --p: 0; }
+
+/* ---------- janelas: texto que entra e sai dentro da cena ---------- */
+[data-rc-janela] {
+  opacity: var(--v, 0);
+  transform: translate3d(0, calc((1 - var(--v, 0)) * 28px), 0);
+  will-change: opacity, transform;
+}
+[data-rc-janela]:not(.rc-ativo) { pointer-events: none; }
+
+/* ---------- palavras que entram uma a uma ---------- */
+.rc-palavra {
+  display: inline-block;
+  opacity: clamp(0, calc(var(--q, 1) * (var(--n) + 2) - var(--i)), 1);
+  transform: translate3d(0, calc((1 - clamp(0, calc(var(--q, 1) * (var(--n) + 2) - var(--i)), 1)) * 0.5em), 0);
+}
+
+/* ---------- entra uma vez ---------- */
+.rc-ligado [data-rc-entra] {
+  opacity: 0; transform: translate3d(0, 24px, 0);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--atraso, 0) * 90ms);
+}
+.rc-ligado [data-rc-entra].rc-visto { opacity: 1; transform: none; }
+
+/* ---------- camadas, filme, trilho ---------- */
+[data-rc-prof] { will-change: transform, translate, scale; }
+[data-rc-filme] { width: 100%; height: 100%; object-fit: cover; }
+canvas[data-rc-filme] { object-fit: cover; }
+[data-rc-trilho] { display: flex; width: max-content; will-change: transform; }
+
+/* ---------- ponteiro ---------- */
+[data-rc-inclina] {
+  transform: perspective(900px) rotateX(var(--ix, 0deg)) rotateY(var(--iy, 0deg));
+  transition: transform .25s ease-out;
+}
+[data-rc-ima] {
+  transform: translate3d(var(--ima-x, 0), var(--ima-y, 0), 0);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ---------- véu só onde o texto fica (nunca a tela inteira) ---------- */
+.rc-veu { position: absolute; pointer-events: none; }
+
+/* ---------- sem movimento: a composição final, completa, sem trecho preso ---------- */
+[data-rc-sem-movimento] [data-rc="cena"] { height: auto; }
+[data-rc-sem-movimento] .rc-palco { position: relative; height: auto; min-height: 100vh; overflow-x: clip; overflow-y: visible; }
+[data-rc-sem-movimento] [data-rc-janela] { opacity: 1; transform: none; }
+[data-rc-sem-movimento] .rc-palavra { opacity: 1; transform: none; }
+[data-rc-sem-movimento] [data-rc-trilho] { width: auto; flex-wrap: wrap; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* toque: alvos maiores */
+@media (pointer: coarse) {
+  a, button { min-height: 44px; }
+}

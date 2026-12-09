@@ -1,0 +1,13 @@
+{
+  "nome": "pausa",
+  "estrutura": "poster tipografico",
+  "navegacao": "marca dentro da composicao, sem barra fixa",
+  "abertura": "uma palavra do tamanho da tela",
+  "sequencia": "abertura, cena, bloco, cena com cortina, cena, bloco em lista, fecho invertido",
+  "fecho": "a menor letra do site e um link sublinhado em fundo escuro",
+  "assinatura": "o barulho de notificacoes congela quando a palavra Uma chega",
+  "estilo": { "mundo": "nenhum (so tipografia)", "estetica": "brutalista calma", "fontes": "Bricolage Grotesque + Instrument Sans" },
+  "gerador": "nenhum",
+  "pico": "tem uma hora que todo o barulho para e so sobra a palavra Uma",
+  "frase": "e o site onde o barulho para quando a palavra chega"
+}
