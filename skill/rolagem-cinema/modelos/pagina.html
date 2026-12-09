@@ -34,6 +34,7 @@
 .camada { position: absolute; inset: 0; }
 .fundo { background: radial-gradient(80% 60% at 60% 70%, #3a2a1a, #121110 70%); transform: scale(calc(1 + var(--p) * .08)); }
 .abertura .titulo { position: absolute; left: var(--rc-margem); right: var(--rc-margem); top: 18vh; opacity: clamp(0, calc(1 - (var(--p) - .5) * 2.4), 1); }
+[data-rc-sem-movimento] .abertura .titulo { opacity: 1; } /* sem movimento, --p fica em 1: o título não pode sumir */
 .abertura h1 { font-size: var(--rc-t-titulo); max-width: 13ch; }
 .abertura .titulo p { margin-top: 20px; font-size: var(--rc-t-lead); color: var(--rc-tinta-suave); max-width: 34ch; }
 .objeto { position: absolute; right: 12vw; bottom: 10vh; width: min(38vw, 420px); aspect-ratio: 1; border-radius: 50%;

@@ -73,7 +73,7 @@ meu-kit/
 
 Quem faz: 🧠 você · ⚙️ um script do kit · 🤖 o agente (Claude Code ou Codex).
 
-Termos: **efeito assinatura** = um movimento inventado só para este site (o SKILL.md, passo 2, explica). **Folha de contato** = a imagem `folha.png` que o verificador grava com uma foto da página em cada posição da rolagem. **GOP 6** = um quadro-chave a cada 6, o que deixa o vídeo pular para qualquer ponto sem engasgar. **Range** = pedido de um pedaço do arquivo, que o navegador usa para avançar o vídeo. `data-rc-*` e as variáveis `--p --q --v` estão em `skill/rolagem-cinema/cardapio/efeitos.md`.
+Termos: **bloco** = cada `<section data-rc="…">` da página; **cena** = bloco que prende a tela enquanto a rolagem conduz o que acontece dentro; **palco** = a área de uma tela (`.rc-palco`) onde a cena acontece. **Efeito assinatura** = um movimento inventado só para este site (o SKILL.md, passo 2, explica). **Folha de contato** = a imagem `folha.png` que o verificador grava com uma foto da página em cada posição da rolagem. **GOP 6** = um quadro-chave a cada 6, o que deixa o vídeo pular para qualquer ponto sem engasgar. **Range** = pedido de um pedaço do arquivo, que o navegador usa para avançar o vídeo. `data-rc-*` e as variáveis `--p --q --v` estão em `skill/rolagem-cinema/cardapio/efeitos.md`.
 
 ### Passo 1 — Pegar o kit
 **Objetivo:** ter a pasta da skill na máquina. **Quem:** 🧠
@@ -125,7 +125,7 @@ escreva a jornada, a curva de sentimento com o pico, invente o efeito assinatura
 navegacao, abertura, sequencia, fecho, assinatura e estilo.fontes no plano.json
 (os plano.json de ~/projetos/rolagem-cinema/exemplos/*/ mostram como preencher). Depois rode a trava.
 ```
-**Conferência:** `grep -c "a decidir" sites/padaria-lenta/BRIEF.md sites/padaria-lenta/plano.json` → `0` nos dois (BRIEFs criados antes desta versão: `grep -v "^>" BRIEF.md | grep -c "a decidir"`)
+**Conferência:** `grep -c "a decidir" sites/padaria-lenta/BRIEF.md sites/padaria-lenta/plano.json` → `…BRIEF.md:0` e `…plano.json:0` (BRIEFs criados antes desta versão: `grep -v "^>" BRIEF.md | grep -c "a decidir"`)
 
 ### Passo 5 — Trava contra repetição
 **Objetivo:** garantir que o site novo não é o anterior com outra cor. **Quem:** ⚙️
@@ -228,6 +228,7 @@ Nada roda sozinho: o kit não tem timer nem serviço. O servidor local (`servir.
 | o verificador mede o site errado | porta ocupada por outro projeto | confira `ss -ltn` e o título na primeira linha |
 | `faltam dependências` | `npm install` não rodou | Passo 2 |
 | `contraste abaixo` num texto sobre vídeo ou foto clara | o véu (`.rc-veu`) sem tamanho ou sem gradiente | dê tamanho e gradiente ao véu, como no Passo 7 |
+| `título invisível sem movimento` | o título depende da rolagem (`--p`) para aparecer, e sem movimento `--p` fica em 1 | `[data-rc-sem-movimento] .seu-titulo { opacity: 1; }` (o modelo já traz) |
 | `FALHA: window.Rolagem não existe` ou `página: ""` | a porta é de outro site, ou o `motor/` não está na pasta servida | use a porta que o `servir.mjs` anunciou; copie `motor/` para a pasta do site |
 | `Executable doesn't exist` / Chromium não encontrado | sem navegador de teste | `npx playwright-core install chromium` ou `--chrome <caminho>` |
 | `codex: command not found` ou `No module named PIL` | faltam Codex CLI ou Pillow | instale o Codex CLI e faça login; `pip install pillow` |

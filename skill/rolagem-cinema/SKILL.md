@@ -109,10 +109,11 @@ Siga `cardapio/geradores.md`. Resumo:
 
 ## Passo 5 — Verificar rolando
 ```bash
-node scripts/servir.mjs --raiz <pasta-do-site> --porta 4600 &   # porta ocupada: ele usa a próxima livre e diz qual; use essa nos comandos abaixo
-node scripts/verificar.mjs --url http://127.0.0.1:4600/ --saida <site>/conferencia/desktop
-node scripts/verificar.mjs --url http://127.0.0.1:4600/ --saida <site>/conferencia/celular --largura 390 --altura 844
-node scripts/verificar.mjs --url http://127.0.0.1:4600/ --saida <site>/conferencia/sem-movimento --sem-movimento
+P=4600; while ss -ltn | grep -q ":$P "; do P=$((P+1)); done   # porta livre (macOS: lsof -i :$P)
+node scripts/servir.mjs --raiz <pasta-do-site> --porta $P &   # confira o título na 1ª linha de cada rodada
+node scripts/verificar.mjs --url http://127.0.0.1:$P/ --saida <site>/conferencia/desktop
+node scripts/verificar.mjs --url http://127.0.0.1:$P/ --saida <site>/conferencia/celular --largura 390 --altura 844
+node scripts/verificar.mjs --url http://127.0.0.1:$P/ --saida <site>/conferencia/sem-movimento --sem-movimento
 ```
 O verificador relata **rolagem morta**, **contraste** (medido no quadro composto, ponto a ponto, no pior fundo que passa atrás de cada linha), **janela incompleta**, **filme parado**, **página vazando para o lado** e **erros de JavaScript**, e gera `folha.png`.
 Antes de rodar, confira que a porta está livre e, depois, que o título que ele imprime é o do seu site (porta ocupada por outro projeto faz o teste medir o site errado).

@@ -68,7 +68,7 @@ async function menu(chave, pergunta, lista, nome, sugestao) {
     const n = parseInt(r, 10);
     R[chave] = n >= 1 && n <= lista.length ? lista[n - 1].id : sugestao;
   } else R[chave] = R[chave] || sugestao;
-  if (!acha(lista, R[chave])) { console.error(`resposta inválida para ${chave}: ${R[chave]}`); process.exit(2); }
+  if (!acha(lista, R[chave])) { console.error(`resposta inválida para ${chave}: ${R[chave]}\nopções aceitas: ${lista.map((o) => o.id).join(", ")} (cardapio/cardapio.json)`); process.exit(2); }
   return acha(lista, R[chave]);
 }
 

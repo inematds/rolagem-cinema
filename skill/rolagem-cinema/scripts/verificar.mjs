@@ -280,6 +280,13 @@ for (const t of tempos) {
 const contrasteBaixo = [...piorContraste.entries()].filter(([, v]) => v.razao < v.minimo)
   .map(([id, v]) => ({ texto: id, ...v }));
 
+// ---------- sem movimento: nenhum título pode ficar invisível ----------
+const titulosSumidos = semMov ? await pagina.evaluate(() => [...document.querySelectorAll("h1, h2")].filter((h) => {
+  let op = 1; for (let e = h; e && e.nodeType === 1; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
+  const cs = getComputedStyle(h);
+  return h.textContent.trim() && (op < 0.15 || cs.visibility === "hidden");
+}).map((h) => h.tagName.toLowerCase() + ": " + h.textContent.trim().slice(0, 60))) : [];
+
 // ---------- folha de contato ----------
 const colunas = largura < 700 ? 8 : 5;
 const larguraMini = largura < 700 ? 180 : 300;
@@ -298,7 +305,7 @@ await navegador.close();
 const relatorio = {
   url, titulo, largura, altura, semMovimento: semMov, alturaTotal, posicoes: unicas.length,
   rolagemMorta: mortas, contrasteBaixo, janelasIncompletas, filmesParados, vaza: final.vaza,
-  larguraPagina: final.larguraPagina, errosJs, filmes: tempos,
+  larguraPagina: final.larguraPagina, errosJs, titulosSumidos, filmes: tempos,
 };
 fs.writeFileSync(path.join(saida, "relatorio.json"), JSON.stringify(relatorio, null, 2));
 
@@ -308,7 +315,8 @@ console.log(`janela incompleta: ${janelasIncompletas.length}${janelasIncompletas
 console.log(`filme parado: ${filmesParados.length}${filmesParados.map((f) => `\n  ${f.src} tempos ${f.vistos} pronto=${f.pronto}`).join("")}`);
 console.log(`vaza para o lado: ${final.vaza ? "sim (" + final.larguraPagina + "px)" : "não"}`);
 console.log(`erros de JavaScript: ${errosJs.length}${errosJs.map((e) => "\n  " + e).join("")}`);
+if (semMov) console.log(`título invisível sem movimento: ${titulosSumidos.length}${titulosSumidos.map((t) => "\n  " + t).join("")}`);
 console.log(`folha: ${path.join(saida, "folha.png")}`);
-const falhou = !temMotor || mortas.length || contrasteBaixo.length || janelasIncompletas.length || filmesParados.length || final.vaza || errosJs.length;
+const falhou = !temMotor || mortas.length || contrasteBaixo.length || janelasIncompletas.length || filmesParados.length || final.vaza || errosJs.length || titulosSumidos.length;
 console.log(falhou ? "resultado: CORRIGIR" : "resultado: ok (agora olhe a folha)");
 process.exit(falhou ? 1 : 0);
