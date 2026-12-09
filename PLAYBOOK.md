@@ -123,7 +123,7 @@ Prompt:
 Leia sites/padaria-lenta/BRIEF.md. Siga os passos 1 e 2 do SKILL.md da rolagem-cinema:
 escreva a jornada, a curva de sentimento com o pico, invente o efeito assinatura e preencha
 navegacao, abertura, sequencia, fecho, assinatura e estilo.fontes no plano.json
-(os plano.json de ~/projetos/rolagem-cinema/exemplos/*/ mostram como preencher). Depois rode a trava.
+(os plano.json de ~/projetos/rolagem-cinema/exemplos/*/ mostram como preencher). Não rode a trava ainda: ela é o Passo 5.
 ```
 **Conferência:** `grep -c "a decidir" sites/padaria-lenta/BRIEF.md sites/padaria-lenta/plano.json` → `…BRIEF.md:0` e `…plano.json:0` (BRIEFs criados antes desta versão: `grep -v "^>" BRIEF.md | grep -c "a decidir"`)
 
@@ -182,7 +182,7 @@ Siga os passos 3 e 4 do SKILL.md da rolagem-cinema para sites/padaria-lenta: lei
 antes do CSS, troque a página modelo pela estrutura e pelo roteiro de efeitos do BRIEF, implemente o efeito
 assinatura no código da página (não no motor) e faça a composição própria para celular.
 ```
-Sem gerador, faça o poster da sua própria foto com o mesmo comando, trocando o caminho. A imagem do Codex sai em PNG; converta para a página: `python3 -c "from PIL import Image; Image.open('sites/padaria-lenta/ativos/brutos/forno.png').save('sites/padaria-lenta/ativos/forno.webp', quality=82)"`.
+Sem gerador, o poster sai da sua própria foto: `python3 -c "from PIL import Image; Image.open('minha-foto.jpg').save('sites/padaria-lenta/ativos/forno.webp', quality=82)"`. A imagem do Codex sai em PNG; converta para a página: `python3 -c "from PIL import Image; Image.open('sites/padaria-lenta/ativos/brutos/forno.png').save('sites/padaria-lenta/ativos/forno.webp', quality=82)"`.
 **Conferência:** `grep -c "O título que a pessoa precisa ler primeiro" sites/padaria-lenta/index.html` → `0` (o texto da página modelo saiu) e o efeito assinatura do `plano.json` existe no código da página.
 
 ### Passo 8 — Verificar rolando
@@ -195,7 +195,7 @@ V=skill/rolagem-cinema/scripts/verificar.mjs
 node $V --url http://127.0.0.1:$P/ --saida sites/padaria-lenta/conferencia/desktop
 node $V --url http://127.0.0.1:$P/ --saida sites/padaria-lenta/conferencia/celular --largura 390 --altura 844
 node $V --url http://127.0.0.1:$P/ --saida sites/padaria-lenta/conferencia/sem-movimento --sem-movimento
-kill %1   # desliga o servidor
+kill %1   # desliga o servidor (em outra aba ou terminal: Ctrl+C no servidor, ou kill <pid> de `pgrep -af servir.mjs`)
 ```
 **Conferência:** cada rodada imprime o título do seu site na primeira linha (se aparecer outro título, ou `FALHA: window.Rolagem não existe`, a porta é de outro site) e termina com `resultado: ok (agora olhe a folha)`. Com `resultado: CORRIGIR`, a lista acima diz o quê e em que altura (`y=`).
 
